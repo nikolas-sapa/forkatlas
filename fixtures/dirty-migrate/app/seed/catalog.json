@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 3,
+  "assets": [
+    {
+      "id": "asset-001",
+      "title": "Alpha datasheet",
+      "kind": "document",
+      "owner": "ops",
+      "createdOn": "2026-01-05",
+      "tags": ["alpha", "launch"],
+      "file": { "id": "file-asset-001", "path": "alpha.txt" }
+    },
+    {
+      "id": "asset-002",
+      "title": "Beta benchmark notes",
+      "kind": "benchmark",
+      "owner": "research",
+      "createdOn": "2026-01-11",
+      "tags": ["beta", "launch"],
+      "file": { "id": "file-asset-002", "path": "beta.txt" }
+    },
+    {
+      "id": "asset-003",
+      "title": "Gamma rollout plan",
+      "kind": "plan",
+      "owner": "field",
+      "createdOn": "2026-01-18",
+      "tags": ["field", "gamma"],
+      "file": { "id": "file-asset-003", "path": "gamma.txt" }
+    }
+  ]
+}

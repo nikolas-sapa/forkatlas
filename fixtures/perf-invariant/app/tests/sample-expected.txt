@@ -1,0 +1,10 @@
+dataset-report-v1
+records 8
+examined-pairs 28
+groups 2
+group 0 pairs 3 score 34861 mix 14793
+group 1 pairs 2 score 33555 mix 30923
+total-pairs 5
+total-score 68416
+total-mix 16642
+end

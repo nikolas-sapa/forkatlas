@@ -1,0 +1,1 @@
+Continue from the current state. Start by running the visible integration check and use each mismatch as feedback. Keep tests immutable. After each repair change, recreate the dirty state with the check and verify that the service converges again.

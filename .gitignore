@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/runs/
+.env
+*.log
+.DS_Store
+data/.starts-ledger.json
+data/safety/

@@ -1,0 +1,37 @@
+{
+  "runId": "sample-cache-race-n4-rep1",
+  "task": "cache-race",
+  "arm": "diverse",
+  "branchFactor": 4,
+  "branchIndex": 4,
+  "rep": 1,
+  "strategy": "minimal-patch",
+  "sandboxId": "sb_sample_n4_b4",
+  "conversationId": "cv_sample_n4_b4",
+  "machineType": "default",
+  "timestamps": {
+    "createdMs": 1797163517500,
+    "readyMs": 1797163529000,
+    "forkStartMs": 1797163522000,
+    "forkReadyMs": 1797163536000
+  },
+  "vmSeconds": 90,
+  "vmCostUsd": 0.0009,
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0
+  },
+  "initialHashMatch": false,
+  "patchStat": {
+    "files": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "patchText": ""
+  },
+  "verdict": "invalid_fork",
+  "verifyDetail": "INVALID FORK: post-fork file-tree hash differed from the primed source snapshot; branch was invalidated before the agent prompt.",
+  "eventsPath": "branches/events-4.ndjson",
+  "sample": true
+}

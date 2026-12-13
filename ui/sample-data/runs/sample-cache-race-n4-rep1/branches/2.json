@@ -1,0 +1,39 @@
+{
+  "runId": "sample-cache-race-n4-rep1",
+  "task": "cache-race",
+  "arm": "diverse",
+  "branchFactor": 4,
+  "branchIndex": 2,
+  "rep": 1,
+  "strategy": "mutex-locking",
+  "sandboxId": "sb_sample_n4_b2",
+  "conversationId": "cv_sample_n4_b2",
+  "machineType": "default",
+  "timestamps": {
+    "createdMs": 1797163516500,
+    "readyMs": 1797163527000,
+    "forkStartMs": 1797163520000,
+    "forkReadyMs": 1797163534000,
+    "promptStartMs": 1797163538000,
+    "promptEndMs": 1797164738000
+  },
+  "vmSeconds": 1240,
+  "vmCostUsd": 0.0124,
+  "tokens": {
+    "input": 52800,
+    "output": 17400,
+    "cacheRead": 31900,
+    "cacheWrite": 3900
+  },
+  "initialHashMatch": true,
+  "patchStat": {
+    "files": 5,
+    "insertions": 91,
+    "deletions": 23,
+    "patchText": "diff --git a/src/cache.ts b/src/cache.ts\nindex 18b2f11..391ac2d 100644\n--- a/src/cache.ts\n+++ b/src/cache.ts\n@@ -2,6 +2,7 @@\n+import { Mutex } from './mutex'\n@@ -18,6 +19,8 @@ export async function readCached(key: string) {\n-  return recompute(key)\n+  return mutex.runExclusive(key, () => recompute(key))\n }\n"
+  },
+  "verdict": "timeout",
+  "verifyDetail": "TIMEOUT: branch hit the 20 minute branch-prompt budget while deadlocking the local integration server; verification was not run.",
+  "eventsPath": "branches/events-2.ndjson",
+  "sample": true
+}

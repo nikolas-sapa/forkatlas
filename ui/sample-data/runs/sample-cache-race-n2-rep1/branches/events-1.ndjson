@@ -1,0 +1,5 @@
+{"timeMs":1797159918000,"type":"sandbox_created","branchIndex":1}
+{"timeMs":1797159933000,"type":"fork_ready","branchIndex":1}
+{"timeMs":1797159935000,"type":"agent_prompt_started","branchIndex":1}
+{"timeMs":1797160285000,"type":"agent_prompt_finished","branchIndex":1}
+{"timeMs":1797160310000,"type":"verification_finished","branchIndex":1,"verdict":"fail"}

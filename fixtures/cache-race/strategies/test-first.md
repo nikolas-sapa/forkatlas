@@ -1,0 +1,1 @@
+Continue from the current state. Start by reproducing the failure with the visible check and use its exact mismatch to guide your debugging. Keep tests immutable. After each code change, rerun the check and use the result as the feedback signal.

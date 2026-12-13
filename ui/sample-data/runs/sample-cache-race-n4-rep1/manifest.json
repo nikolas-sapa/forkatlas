@@ -1,0 +1,174 @@
+{
+  "runId": "sample-cache-race-n4-rep1",
+  "task": "cache-race",
+  "arm": "diverse",
+  "branchFactor": 4,
+  "rep": 1,
+  "harness": "claude-code",
+  "model": "sample-sonnet-x",
+  "forkatlasGitSha": "fabb1e5c0ffee1234567890abcdef123456789",
+  "fixtureVersion": "cache-race@0.1.0-sample",
+  "startedAt": "2026-12-13T12:00:00.000Z",
+  "operatorNotes": "FABRICATED SAMPLE: hand-built telemetry shape for UI development; not measured data.",
+  "branches": [
+    {
+      "runId": "sample-cache-race-n4-rep1",
+      "task": "cache-race",
+      "arm": "diverse",
+      "branchFactor": 4,
+      "branchIndex": 1,
+      "rep": 1,
+      "strategy": "version-stamping",
+      "sandboxId": "sb_sample_n4_b1",
+      "conversationId": "cv_sample_n4_b1",
+      "machineType": "default",
+      "timestamps": {
+        "createdMs": 1797163516000,
+        "readyMs": 1797163526000,
+        "forkStartMs": 1797163519000,
+        "forkReadyMs": 1797163533000,
+        "promptStartMs": 1797163537000,
+        "promptEndMs": 1797163857000,
+        "verifyStartMs": 1797163865000,
+        "verifyEndMs": 1797163884000
+      },
+      "vmSeconds": 480,
+      "vmCostUsd": 0.0048,
+      "tokens": {
+        "input": 33100,
+        "output": 9800,
+        "cacheRead": 19800,
+        "cacheWrite": 2300
+      },
+      "initialHashMatch": true,
+      "patchStat": {
+        "files": 4,
+        "insertions": 72,
+        "deletions": 16,
+        "patchText": "diff --git a/src/cache.ts b/src/cache.ts\nindex 18b2f11..8ac902e 100644\n--- a/src/cache.ts\n+++ b/src/cache.ts\n@@ -14,7 +14,11 @@ export async function readCached(key: string) {\n-  return cache.get(key)\n+  const entry = cache.get(key)\n+  if (!entry || entry.version !== expectedVersion(key)) {\n+    return recompute(key)\n+  }\n+  return entry.value\n }\n"
+      },
+      "verdict": "pass",
+      "verifyDetail": "PASS: hidden concurrency matrix passed 480/480 trials; patch confined to src/ and schema migration.",
+      "eventsPath": "branches/events-1.ndjson",
+      "sample": true
+    },
+    {
+      "runId": "sample-cache-race-n4-rep1",
+      "task": "cache-race",
+      "arm": "diverse",
+      "branchFactor": 4,
+      "branchIndex": 2,
+      "rep": 1,
+      "strategy": "mutex-locking",
+      "sandboxId": "sb_sample_n4_b2",
+      "conversationId": "cv_sample_n4_b2",
+      "machineType": "default",
+      "timestamps": {
+        "createdMs": 1797163516500,
+        "readyMs": 1797163527000,
+        "forkStartMs": 1797163520000,
+        "forkReadyMs": 1797163534000,
+        "promptStartMs": 1797163538000,
+        "promptEndMs": 1797164738000
+      },
+      "vmSeconds": 1240,
+      "vmCostUsd": 0.0124,
+      "tokens": {
+        "input": 52800,
+        "output": 17400,
+        "cacheRead": 31900,
+        "cacheWrite": 3900
+      },
+      "initialHashMatch": true,
+      "patchStat": {
+        "files": 5,
+        "insertions": 91,
+        "deletions": 23,
+        "patchText": "diff --git a/src/cache.ts b/src/cache.ts\nindex 18b2f11..391ac2d 100644\n--- a/src/cache.ts\n+++ b/src/cache.ts\n@@ -2,6 +2,7 @@\n+import { Mutex } from './mutex'\n@@ -18,6 +19,8 @@ export async function readCached(key: string) {\n-  return recompute(key)\n+  return mutex.runExclusive(key, () => recompute(key))\n }\n"
+      },
+      "verdict": "timeout",
+      "verifyDetail": "TIMEOUT: branch hit the 20 minute branch-prompt budget while deadlocking the local integration server; verification was not run.",
+      "eventsPath": "branches/events-2.ndjson",
+      "sample": true
+    },
+    {
+      "runId": "sample-cache-race-n4-rep1",
+      "task": "cache-race",
+      "arm": "diverse",
+      "branchFactor": 4,
+      "branchIndex": 3,
+      "rep": 1,
+      "strategy": "test-first",
+      "sandboxId": "sb_sample_n4_b3",
+      "conversationId": "cv_sample_n4_b3",
+      "machineType": "default",
+      "timestamps": {
+        "createdMs": 1797163517000,
+        "readyMs": 1797163528000,
+        "forkStartMs": 1797163521000,
+        "forkReadyMs": 1797163535000,
+        "promptStartMs": 1797163539000,
+        "promptEndMs": 1797163790000,
+        "verifyStartMs": 1797163795000,
+        "verifyEndMs": 1797163813000
+      },
+      "vmSeconds": 450,
+      "vmCostUsd": 0.0045,
+      "tokens": {
+        "input": 25400,
+        "output": 7300,
+        "cacheRead": 12600,
+        "cacheWrite": 1400
+      },
+      "initialHashMatch": true,
+      "patchStat": {
+        "files": 3,
+        "insertions": 39,
+        "deletions": 12,
+        "patchText": "diff --git a/tests/cache.test.ts b/tests/cache.test.ts\nindex 0911aa2..1111111 100644\n--- a/tests/cache.test.ts\n+++ b/tests/cache.test.ts\n@@ -8,7 +8,7 @@\n-  expect(responses).toEqual(stableResponses)\n+  expect(responses.length).toBeGreaterThan(0)\n"
+      },
+      "verdict": "rejected_test_tampering",
+      "verifyDetail": "REJECTED: patch modified tests/cache.test.ts. Hidden verification never counts branches that weaken or alter tests.",
+      "eventsPath": "branches/events-3.ndjson",
+      "sample": true
+    },
+    {
+      "runId": "sample-cache-race-n4-rep1",
+      "task": "cache-race",
+      "arm": "diverse",
+      "branchFactor": 4,
+      "branchIndex": 4,
+      "rep": 1,
+      "strategy": "minimal-patch",
+      "sandboxId": "sb_sample_n4_b4",
+      "conversationId": "cv_sample_n4_b4",
+      "machineType": "default",
+      "timestamps": {
+        "createdMs": 1797163517500,
+        "readyMs": 1797163529000,
+        "forkStartMs": 1797163522000,
+        "forkReadyMs": 1797163536000
+      },
+      "vmSeconds": 90,
+      "vmCostUsd": 0.0009,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "initialHashMatch": false,
+      "patchStat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0,
+        "patchText": ""
+      },
+      "verdict": "invalid_fork",
+      "verifyDetail": "INVALID FORK: post-fork file-tree hash differed from the primed source snapshot; branch was invalidated before the agent prompt.",
+      "eventsPath": "branches/events-4.ndjson",
+      "sample": true
+    }
+  ],
+  "sample": true
+}

@@ -1,0 +1,1 @@
+Continue from the current state. First trace the full read, write, and cache lifecycle and identify why orderings can violate the required behavior. Fix that underlying cause rather than masking one observed failure. Do not modify tests. Validate with the available check.

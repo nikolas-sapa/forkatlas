@@ -1,0 +1,20 @@
+{
+  "name": "forkatlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Measured counterfactual branching for coding agents on Boat VMs",
+  "scripts": {
+    "build": "tsc && echo built",
+    "fk": "node dist/cli.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@boatdev/sdk": "1.16.2"
+  }
+}

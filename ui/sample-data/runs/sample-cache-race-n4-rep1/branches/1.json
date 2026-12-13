@@ -1,0 +1,41 @@
+{
+  "runId": "sample-cache-race-n4-rep1",
+  "task": "cache-race",
+  "arm": "diverse",
+  "branchFactor": 4,
+  "branchIndex": 1,
+  "rep": 1,
+  "strategy": "version-stamping",
+  "sandboxId": "sb_sample_n4_b1",
+  "conversationId": "cv_sample_n4_b1",
+  "machineType": "default",
+  "timestamps": {
+    "createdMs": 1797163516000,
+    "readyMs": 1797163526000,
+    "forkStartMs": 1797163519000,
+    "forkReadyMs": 1797163533000,
+    "promptStartMs": 1797163537000,
+    "promptEndMs": 1797163857000,
+    "verifyStartMs": 1797163865000,
+    "verifyEndMs": 1797163884000
+  },
+  "vmSeconds": 480,
+  "vmCostUsd": 0.0048,
+  "tokens": {
+    "input": 33100,
+    "output": 9800,
+    "cacheRead": 19800,
+    "cacheWrite": 2300
+  },
+  "initialHashMatch": true,
+  "patchStat": {
+    "files": 4,
+    "insertions": 72,
+    "deletions": 16,
+    "patchText": "diff --git a/src/cache.ts b/src/cache.ts\nindex 18b2f11..8ac902e 100644\n--- a/src/cache.ts\n+++ b/src/cache.ts\n@@ -14,7 +14,11 @@ export async function readCached(key: string) {\n-  return cache.get(key)\n+  const entry = cache.get(key)\n+  if (!entry || entry.version !== expectedVersion(key)) {\n+    return recompute(key)\n+  }\n+  return entry.value\n }\n"
+  },
+  "verdict": "pass",
+  "verifyDetail": "PASS: hidden concurrency matrix passed 480/480 trials; patch confined to src/ and schema migration.",
+  "eventsPath": "branches/events-1.ndjson",
+  "sample": true
+}

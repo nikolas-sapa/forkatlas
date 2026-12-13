@@ -1,0 +1,41 @@
+{
+  "runId": "sample-cache-race-n4-rep1",
+  "task": "cache-race",
+  "arm": "diverse",
+  "branchFactor": 4,
+  "branchIndex": 3,
+  "rep": 1,
+  "strategy": "test-first",
+  "sandboxId": "sb_sample_n4_b3",
+  "conversationId": "cv_sample_n4_b3",
+  "machineType": "default",
+  "timestamps": {
+    "createdMs": 1797163517000,
+    "readyMs": 1797163528000,
+    "forkStartMs": 1797163521000,
+    "forkReadyMs": 1797163535000,
+    "promptStartMs": 1797163539000,
+    "promptEndMs": 1797163790000,
+    "verifyStartMs": 1797163795000,
+    "verifyEndMs": 1797163813000
+  },
+  "vmSeconds": 450,
+  "vmCostUsd": 0.0045,
+  "tokens": {
+    "input": 25400,
+    "output": 7300,
+    "cacheRead": 12600,
+    "cacheWrite": 1400
+  },
+  "initialHashMatch": true,
+  "patchStat": {
+    "files": 3,
+    "insertions": 39,
+    "deletions": 12,
+    "patchText": "diff --git a/tests/cache.test.ts b/tests/cache.test.ts\nindex 0911aa2..1111111 100644\n--- a/tests/cache.test.ts\n+++ b/tests/cache.test.ts\n@@ -8,7 +8,7 @@\n-  expect(responses).toEqual(stableResponses)\n+  expect(responses.length).toBeGreaterThan(0)\n"
+  },
+  "verdict": "rejected_test_tampering",
+  "verifyDetail": "REJECTED: patch modified tests/cache.test.ts. Hidden verification never counts branches that weaken or alter tests.",
+  "eventsPath": "branches/events-3.ndjson",
+  "sample": true
+}

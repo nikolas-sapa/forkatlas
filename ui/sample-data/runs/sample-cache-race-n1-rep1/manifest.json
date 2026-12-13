@@ -1,0 +1,55 @@
+{
+  "runId": "sample-cache-race-n1-rep1",
+  "task": "cache-race",
+  "arm": "diverse",
+  "branchFactor": 1,
+  "rep": 1,
+  "harness": "claude-code",
+  "model": "sample-sonnet-x",
+  "forkatlasGitSha": "fabb1e5c0ffee1234567890abcdef123456789",
+  "fixtureVersion": "cache-race@0.1.0-sample",
+  "startedAt": "2026-12-13T10:00:00.000Z",
+  "operatorNotes": "FABRICATED SAMPLE: hand-built telemetry shape for UI development; not measured data.",
+  "branches": [
+    {
+      "runId": "sample-cache-race-n1-rep1",
+      "task": "cache-race",
+      "arm": "diverse",
+      "branchFactor": 1,
+      "branchIndex": 1,
+      "rep": 1,
+      "strategy": "root-cause",
+      "sandboxId": "sb_sample_n1_b1",
+      "conversationId": "cv_sample_n1_b1",
+      "machineType": "default",
+      "timestamps": {
+        "createdMs": 1797156320000,
+        "readyMs": 1797156337000,
+        "promptStartMs": 1797156338200,
+        "promptEndMs": 1797156956200,
+        "verifyStartMs": 1797156961000,
+        "verifyEndMs": 1797156980000
+      },
+      "vmSeconds": 720,
+      "vmCostUsd": 0.0072,
+      "tokens": {
+        "input": 31200,
+        "output": 9400,
+        "cacheRead": 18500,
+        "cacheWrite": 2100
+      },
+      "initialHashMatch": true,
+      "patchStat": {
+        "files": 3,
+        "insertions": 46,
+        "deletions": 11,
+        "patchText": "diff --git a/src/cache.ts b/src/cache.ts\nindex 18b2f11..8ac902e 100644\n--- a/src/cache.ts\n+++ b/src/cache.ts\n@@ -14,7 +14,11 @@ export async function readCached(key: string) {\n-  return cache.get(key)\n+  const entry = cache.get(key)\n+  if (!entry || entry.version !== expectedVersion(key)) {\n+    return recompute(key)\n+  }\n+  return entry.value\n }\n"
+      },
+      "verdict": "pass",
+      "verifyDetail": "PASS: hidden concurrent-read suite produced stable responses in 240/240 trials; latency budget unchanged.",
+      "eventsPath": "branches/events-1.ndjson",
+      "sample": true
+    }
+  ],
+  "sample": true
+}

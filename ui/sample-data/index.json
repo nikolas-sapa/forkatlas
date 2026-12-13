@@ -1,0 +1,36 @@
+{
+  "sample": true,
+  "description": "FABRICATED SAMPLE RUNS for forkatlas UI development. Not measured experiment data.",
+  "runs": [
+    {
+      "runId": "sample-cache-race-n1-rep1",
+      "task": "cache-race",
+      "arm": "diverse",
+      "branchFactor": 1,
+      "rep": 1,
+      "startedAt": "2026-12-13T10:00:00.000Z",
+      "sample": true,
+      "path": "runs/sample-cache-race-n1-rep1"
+    },
+    {
+      "runId": "sample-cache-race-n2-rep1",
+      "task": "cache-race",
+      "arm": "diverse",
+      "branchFactor": 2,
+      "rep": 1,
+      "startedAt": "2026-12-13T11:00:00.000Z",
+      "sample": true,
+      "path": "runs/sample-cache-race-n2-rep1"
+    },
+    {
+      "runId": "sample-cache-race-n4-rep1",
+      "task": "cache-race",
+      "arm": "diverse",
+      "branchFactor": 4,
+      "rep": 1,
+      "startedAt": "2026-12-13T12:00:00.000Z",
+      "sample": true,
+      "path": "runs/sample-cache-race-n4-rep1"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Continue from the current state. First establish where the asymptotic or repeated work is coming from, then remove that dominant cost while preserving exact output semantics. Do not modify tests. Validate correctness and speed with the available check.

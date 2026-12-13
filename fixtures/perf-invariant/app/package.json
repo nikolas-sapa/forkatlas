@@ -1,0 +1,9 @@
+{
+  "name": "perf-invariant-fixture",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node src/report.js .data/records.jsonl",
+    "test": "node tests/performance.visible.js"
+  }
+}

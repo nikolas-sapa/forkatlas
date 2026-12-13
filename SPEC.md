@@ -1,0 +1,133 @@
+# forkatlas — Technical Spec
+
+Status: v0.1, 2026-12-13. Author: Nikolas Sapalidis. This is the build contract. Deviations must be noted in README limitations.
+
+## 1. What this is
+
+An open-source harness + measured study answering: **at what branch factor does forking a coding agent into parallel VM universes stop buying time and start buying only correlated failure?**
+
+One repo, two deliverables:
+
+1. **Harness** — TypeScript CLI that runs branching experiments on Boat (boat.dev) VMs using the official `@boatdev/sdk`.
+2. **Study** — a fixed experiment matrix over fixture tasks, published raw data, static replay UI.
+
+Non-goals: a product, a Boat critique, SWE-bench leaderboard entry, scale spectacle, production reliability claims.
+
+## 2. Core flow (one experiment run)
+
+```
+prepare(source)   create sandbox, upload fixture, run setup.sh, verify baseline failure reproduces
+prime             prompt agent with fixtures/<task>/prompt.md, wait for turn completion
+checkpoint        exec check command -> confirm decision-point state; stop sandbox (exact snapshot)
+branch            for i in 1..N: fork (idempotency-key, ttl<=1800s, labels run=<id>,branch=<i>)
+                  then resume SAME conversation with strategy prompt for branch i
+collect           per branch: wait for turn completion or timeout; capture git diff + file-tree hash
+verify            per branch: fresh verification sandbox from ORIGINAL prepared source,
+                  apply branch patch, inject hidden tests, run verify.sh -> verdict JSON
+teardown          stop/delete everything tagged with run id
+```
+
+Baseline arm (branch factor 1): no forking, sequential retries in one sandbox, same total attempt budget.
+
+## 3. Safety invariants (hard requirements)
+
+- Every fork: `ttlSeconds <= 1800`, idempotency key = `<runId>-<branchIndex>-<attempt>`.
+- Max 8 concurrent sandboxes per run; orchestrator refuses to exceed.
+- Max 150 sandbox starts per UTC day, hard-coded, checked before every create/fork.
+- 6s minimum pacing between starts.
+- Kill switch: `fk kill <runId>` stops every sandbox labelled `run=<id>`. Must work even if the orchestrator crashes mid-run (labels are the source of truth).
+- No secrets in fixtures, logs, diffs, or published data. Redaction pass before any data publish.
+- Budget caps: VM spend hard cap $10/day; token ceiling $75 API-equivalent total, abort-and-report at $50. Enforcement: cost oracle reads `/ai-usage` + machine rates after every run; refuses to start a new run over cap.
+
+## 4. Correctness invariants
+
+- **Initial-state equality:** after every fork, exec `git rev-parse HEAD` + file-tree hash + service manifest hash; must match source values or branch is invalidated and recorded as `invalid_fork`.
+- **No self-reported success:** only clean-fork verification counts.
+- **Test immutability:** any branch patch touching files under `tests/` or `verify*` is auto-rejected (`rejected_test_tampering`).
+- **Baseline reproduction:** fixture's failing check must reproduce on a fresh boot before any run counts.
+- Hidden tests never exist in the agent's sandbox. They are injected only into verification sandboxes.
+
+## 5. Fixtures (3 pilot tasks)
+
+Each fixture lives in `fixtures/<name>/` and contains:
+
+```
+README.md         what the task is, why branches diverge
+app/              the repo the agent works in (committed files only)
+setup.sh          idempotent, deterministic; builds/out-of-git state (db, caches, services)
+prompt.md         the base agent prompt (task statement, no strategy hints)
+strategies/*.md   branch-specific continuation prompts (minimal-patch, root-cause, test-first, unguided)
+check.sh          decision-point check: exits non-zero while task unsolved (visible to agent ok)
+hidden-tests/     injected only at verification time
+verify.sh         runs hidden tests, prints verdict JSON to stdout: {"pass":bool,"detail":...}
+```
+
+Pilot tasks (divergent-strategy design is the point):
+
+1. **cache-race** — small TS/Node API with a cache that serves stale/inconsistent responses under concurrency. Divergent fixes: mutex/locking vs delete-cache-recompute vs version-stamping. State outside git: running server + pre-populated cache entries created in setup.
+2. **perf-invariant** — naive O(n²) data-processing CLI over a deterministic generated dataset; must produce byte-identical output >= 10x faster. Divergent: algorithmic rewrite vs memoization vs parallelism. State: generated dataset + prebuilt artifacts outside git.
+3. **dirty-migrate** — service with a half-applied sqlite migration and orphaned upload files on disk; tests fail because data and code disagree. Divergent: fix-forward migration vs rebuild-from-source-of-truth vs selective rollback. State: dirty sqlite db + orphan files, none in git.
+
+Dry-run gate: each task must demonstrate >= 2 genuinely divergent plausible strategies before entering the matrix.
+
+## 6. Experiment matrix (pilot)
+
+```
+tasks:        3 fixtures
+branchFactor: 1, 2, 4
+arms:         diverse (distinct strategy prompts), unguided (identical continuation prompt)
+reps:         3 per cell
+```
+
+Worst case 3 × (1+2+4) × 2 × 3 = 126 branch-runs. Spread over >= 2 days under start limits. Harness: one primary integrated agent harness (choose at spike time by what is authenticated; default Claude Code).
+
+## 7. Telemetry schema
+
+Per branch-run, one JSON object (`data/runs/<runId>/branches/<n>.json`):
+
+```
+runId, task, arm, branchFactor, branchIndex, rep,
+sandboxId, conversationId,
+timestamps: {created, ready, promptStart, promptEnd, forkMs, verifyMs}
+vmSeconds, vmCostUsd (computed from machine type rate)
+tokens: {input, output, cacheRead, cacheWrite} from /ai-usage (per-sandbox attribution)
+initialHashMatch: bool
+patchStat: {files, insertions, deletions}
+verdict: pass | fail | rejected_test_tampering | invalid_fork | timeout | harness_error
+verifyDetail: string
+eventsPath: raw NDJSON event stream for the branch
+```
+
+Plus `data/runs/<runId>/manifest.json`: matrix cell, git sha of forkatlas, fixture versions, harness/model, timestamps, operator notes.
+
+## 8. Metrics and analysis
+
+- Primary: time-to-first-verified-green per (task, arm, branchFactor), medians + distributions over reps.
+- success@time, success@budget curves.
+- VM seconds + dollars per solution. Tokens per solution.
+- **Branch failure correlation**: pairwise patch similarity + same-wrong-answer rate within a cell. This is the headline analysis.
+- Fork overhead distribution: stop->snapshot->fork->ready latency.
+- Failure taxonomy counts.
+
+## 9. Replay UI
+
+Static site in `ui/` (no framework beyond what already exists in repo; plain TS/vite build or even vanilla). Input: `data/runs/**`. Branch tree per run, per-branch status color, cost/token ticker, timeline scrub. Used to capture the demo video. No staging: UI renders only real run data.
+
+## 10. Repo layout
+
+```
+SPEC.md README.md package.json tsconfig.json
+src/       cli.ts boat.ts orchestrator.ts verify.ts telemetry.ts cost.ts types.ts util.ts
+fixtures/  cache-race/ perf-invariant/ dirty-migrate/
+analysis/  notebooks or scripts producing the published tables/figures
+ui/        static replay UI
+data/      raw run data (reviewed + redacted before publishing)
+docs/      evidence, spike results, decisions
+```
+
+## 11. Open questions resolved at spike
+
+- Does resuming the same conversation id concurrently in 2+ forks actually work? (docs imply yes; untested live)
+- Which harness/model is authenticated and what does it cost?
+- Exact fork->ready latency distribution on small/default.
+- Does `/ai-usage` attribution granularity suffice per sandbox per day (it should: 1 branch = 1 sandbox)?

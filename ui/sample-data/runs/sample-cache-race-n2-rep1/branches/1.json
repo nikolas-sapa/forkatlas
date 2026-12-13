@@ -1,0 +1,41 @@
+{
+  "runId": "sample-cache-race-n2-rep1",
+  "task": "cache-race",
+  "arm": "diverse",
+  "branchFactor": 2,
+  "branchIndex": 1,
+  "rep": 1,
+  "strategy": "delete-cache-recompute",
+  "sandboxId": "sb_sample_n2_b1",
+  "conversationId": "cv_sample_n2_b1",
+  "machineType": "default",
+  "timestamps": {
+    "createdMs": 1797159918000,
+    "readyMs": 1797159926000,
+    "forkStartMs": 1797159920000,
+    "forkReadyMs": 1797159933000,
+    "promptStartMs": 1797159935000,
+    "promptEndMs": 1797160285000,
+    "verifyStartMs": 1797160294000,
+    "verifyEndMs": 1797160310000
+  },
+  "vmSeconds": 520,
+  "vmCostUsd": 0.0052,
+  "tokens": {
+    "input": 28700,
+    "output": 8100,
+    "cacheRead": 15100,
+    "cacheWrite": 1600
+  },
+  "initialHashMatch": true,
+  "patchStat": {
+    "files": 2,
+    "insertions": 31,
+    "deletions": 18,
+    "patchText": "diff --git a/src/cache.ts b/src/cache.ts\nindex 18b2f11..8ac902e 100644\n--- a/src/cache.ts\n+++ b/src/cache.ts\n@@ -14,7 +14,11 @@ export async function readCached(key: string) {\n-  return cache.get(key)\n+  const entry = cache.get(key)\n+  if (!entry || Date.now() - entry.createdAt < 500) {\n+    return recompute(key)\n+  }\n+  return entry.value\n }\n"
+  },
+  "verdict": "fail",
+  "verifyDetail": "FAIL: visible tests passed, but hidden write/write/read interleaving observed two different values for key user:42.",
+  "eventsPath": "branches/events-1.ndjson",
+  "sample": true
+}

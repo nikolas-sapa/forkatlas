@@ -1,0 +1,1 @@
+Continue from the current state. Prefer the smallest behavior-preserving change that makes the service correct and repeatable from the dirty starting state. Avoid unrelated restructuring. Do not modify tests. Run the available check and iterate until it passes.

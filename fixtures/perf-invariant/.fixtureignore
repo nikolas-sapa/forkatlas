@@ -1,0 +1,3 @@
+app/tests/performance.visible.js
+app/tests/sample-input.jsonl
+app/tests/sample-expected.txt

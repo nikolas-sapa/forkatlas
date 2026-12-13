@@ -1,0 +1,9 @@
+{
+  "name": "cache-race-fixture",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node tests/consistency.visible.js"
+  }
+}

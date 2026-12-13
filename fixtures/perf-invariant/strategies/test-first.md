@@ -1,0 +1,1 @@
+Continue from the current state. Start by running the visible check and capturing its correctness or timing failure. Use the sample case for fast correctness feedback and the full check for the performance signal. Keep tests immutable and iterate until both dimensions pass.

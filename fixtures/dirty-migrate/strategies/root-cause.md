@@ -1,0 +1,1 @@
+Continue from the current state. First reconcile what the schema version claims with what the data and files actually contain. Fix the underlying inconsistency in a way that can be repeated from a freshly prepared dirty state. Do not modify tests. Validate with the available check.

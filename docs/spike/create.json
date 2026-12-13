@@ -1,0 +1,4 @@
+{"event":"created","hostedPorts":null,"id":"bx_uzyeh9a6","network":{"allow":[],"apiBound":null,"inbound":"open","mode":"open","source":"default","status":"none","updatedAt":null},"org":null,"team":null,"ttlSeconds":900}
+{"event":"state","id":"bx_uzyeh9a6","state":"cloning"}
+{"event":"state","id":"bx_uzyeh9a6","state":"ready"}
+{"archiveAfter":"2026-12-13T10:23:01.919Z","commands":{"forward":"boat forward bx_uzyeh9a6 --remote 3000 --local 3000","ssh":"boat ssh bx_uzyeh9a6"},"desktopUrl":null,"event":"ready","id":"bx_uzyeh9a6","ip":"2a02:ae01:1a:100:100::36","network":{"allow":[],"apiBound":false,"inbound":"open","mode":"open","source":"default","status":"none","updatedAt":null},"state":"ready","url":"https://box-node-9aeaa9fd55ba9bcb.on.boat.dev"}

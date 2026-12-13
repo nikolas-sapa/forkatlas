@@ -1,0 +1,41 @@
+{
+  "runId": "sample-cache-race-n2-rep1",
+  "task": "cache-race",
+  "arm": "diverse",
+  "branchFactor": 2,
+  "branchIndex": 2,
+  "rep": 1,
+  "strategy": "version-stamping",
+  "sandboxId": "sb_sample_n2_b2",
+  "conversationId": "cv_sample_n2_b2",
+  "machineType": "default",
+  "timestamps": {
+    "createdMs": 1797159918500,
+    "readyMs": 1797159929000,
+    "forkStartMs": 1797159921000,
+    "forkReadyMs": 1797159935000,
+    "promptStartMs": 1797159937000,
+    "promptEndMs": 1797160390000,
+    "verifyStartMs": 1797160397000,
+    "verifyEndMs": 1797160419000
+  },
+  "vmSeconds": 590,
+  "vmCostUsd": 0.0059,
+  "tokens": {
+    "input": 34600,
+    "output": 11200,
+    "cacheRead": 20400,
+    "cacheWrite": 2600
+  },
+  "initialHashMatch": true,
+  "patchStat": {
+    "files": 4,
+    "insertions": 68,
+    "deletions": 14,
+    "patchText": "diff --git a/src/cache.ts b/src/cache.ts\nindex 18b2f11..8ac902e 100644\n--- a/src/cache.ts\n+++ b/src/cache.ts\n@@ -14,7 +14,11 @@ export async function readCached(key: string) {\n-  return cache.get(key)\n+  const entry = cache.get(key)\n+  if (!entry || entry.version !== expectedVersion(key)) {\n+    return recompute(key)\n+  }\n+  return entry.value\n }\n"
+  },
+  "verdict": "pass",
+  "verifyDetail": "PASS: versioned cache entries eliminated stale reads in all hidden interleavings; no test files touched.",
+  "eventsPath": "branches/events-2.ndjson",
+  "sample": true
+}

@@ -1,0 +1,1 @@
+{"code":"provider_not_configured","error":"Prompting is locked until Codex is configured on the Agents page.\nSetup: https://boat.dev/dashboard?tab=agents&boat_api_url=https%3A%2F%2Fboat.dev","event":"error","status":409}
