@@ -159,3 +159,31 @@ docs/      evidence, spike results, decisions
 - Fork disk fidelity exact; conversation memory survives fork with independent continuation
 - End-to-end divergent run: minimal-patch FAIL vs root-cause PASS, hidden-verifier adjudicated
 - Prime-leakage invariant, test-tamper rejection, invalid-fork detection, concurrency cap — all enforced in code and smoke-tested
+
+
+---
+
+## AMENDMENT 2 - 2026-12-13: Devin-driven branches, zero credentials
+
+### Decision
+User directive: no API keys at all. The experiment driver is Devin itself (the operator's existing session plus subagents), not a Boat integrated harness. No OpenRouter, no Anthropic, no codex — nothing billable.
+
+### Architecture change
+- Prime phase: driver execs into the source sandbox (investigate, diagnose, run check). Diagnosis captured as text artifact.
+- Checkpoint + fork unchanged (Boat primitives — the thing being measured).
+- Each branch: an independent Devin subagent receives ONLY (a) the shared diagnosis text, (b) its strategy prompt, (c) boat exec access to its own fork. Subagents have disjoint context — no cross-branch contamination, which is exactly the experimental isolation forked conversations provide.
+- Verification unchanged: hidden tests in clean forks, no self-reporting.
+
+### What this preserves
+- The core research question: counterfactual branching economics on real machine state — fork fidelity, divergence, failure correlation, time/cost per verified solution.
+- Machine-state fork fidelity as the measured Boat primitive (the actual novelty wedge).
+- Branch independence (subagent isolation is stricter than conversation forking).
+
+### What it costs (honest limitations for the writeup)
+1. **No per-branch token metrics.** Devin subagents don't expose per-branch token counts. Token-cost-per-solution is dropped as a metric; VM cost + wall time + outcome remain. The validated token-attribution machinery (session-log scraping) stays in the repo as built-but-unused capability, documented.
+2. **Harness-generality lost.** Results describe one strong agent driving via exec, not Boat's integrated harnesses. Writeup must not claim cross-harness generality.
+3. The Boat-native conversation-forking mechanism is already proven by the spike evidence (MAGENTA-OTTER-7 test) and is presented as a validated platform capability, separate from the matrix mechanism.
+4. Throughput bounded by operator session; matrix spread over days, which the trial starts budget (75/day) already requires.
+
+### Unchanged validated assets
+pipeline, fixtures, verifier, leakage invariant, fork hashing, UI, both real runs, spike evidence.
