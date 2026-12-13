@@ -131,3 +131,31 @@ docs/      evidence, spike results, decisions
 - Which harness/model is authenticated and what does it cost?
 - Exact fork->ready latency distribution on small/default.
 - Does `/ai-usage` attribution granularity suffice per sandbox per day (it should: 1 branch = 1 sandbox)?
+
+---
+
+## AMENDMENT 2026-12-13 (post-validation reality constraints)
+
+### Hard constraints now in force
+1. **No credential use without explicit user permission.** The Anthropic API key was removed from the Boat credential profile (`connected: []` verified). No harness is currently configured; matrix data collection is blocked until the user explicitly selects a credential path.
+2. **No paid Boat plan.** Trial tier only: 2 concurrent sandboxes, 75 starts/day, 5 starts/min.
+3. GitHub repo live (private): github.com/nikolas-sapa/forkatlas.
+
+### Matrix redesign for trial tier
+- Branch factors reduced to **{1, 2}**. Factor 4 requires 4 concurrent VMs and is impossible on trial; the writeup must state this as a limitation and scope the science to "does parallelism help at all" rather than the full collapse curve.
+- Peak concurrency per run: exactly 2 (both branch forks). Verification happens after branch stop, so it never exceeds the cap.
+- Starts budget: 75/day ÷ ~5 starts/run (source + 2 forks + 2 verifiers) ≈ 15 runs/day hard ceiling; orchestrator self-caps lower.
+- Proposed reduced pilot: 2 tasks × {1,2} × 2 reps × 2 arms = 16 runs ≈ 80 starts ≈ 2 days. Cache-race validated; second task TBD after dry-run (dirty-migrate or perf-invariant).
+- All matrix execution waits on the credential decision. Validation runs already completed prove pipeline correctness with claude-code/haiku; whichever harness the user permits becomes the study harness and is recorded as such.
+
+### Credential options (user decision required, no default)
+1. Claude subscription OAuth token (claude setup-token) — zero marginal dollar cost, rate-limit bounded
+2. ChatGPT subscription sign-in via codex harness — same economics
+3. Free-tier OpenRouter models — weakest models, honest-cost zero, validity hit
+4. Any other provider key he explicitly offers
+5. Collect no matrix data: publish harness + validation evidence only, dataset deferred
+
+### Validation evidence already secured (no further credential needed)
+- Fork disk fidelity exact; conversation memory survives fork with independent continuation
+- End-to-end divergent run: minimal-patch FAIL vs root-cause PASS, hidden-verifier adjudicated
+- Prime-leakage invariant, test-tamper rejection, invalid-fork detection, concurrency cap — all enforced in code and smoke-tested
