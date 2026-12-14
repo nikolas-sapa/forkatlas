@@ -75,9 +75,9 @@ Within-cell convergence holds across every measured cell so far, regardless of w
 
 Patch-text analysis of the two unguided branches (identical prompts, zero strategy guidance):
 
-- **File-level convergence: 100%.** Both branches modified exactly `cache.js`, `server.js`, `store.js` — the same three files, no more, no less. Branch 1 additionally extracted the mutex into `mutex.js` (sole structural divergence).
-- **Added-line Jaccard: 0.353** (53/150 lines). Moderate textual overlap.
+- **File-level convergence: shared core, one structural divergence.** Both branches modified the same three files (`cache.js`, `server.js`, `store.js`); branch 1 additionally extracted the mutex into `mutex.js`. File-Jaccard 0.75.
+- **Added-token Jaccard: 0.75** — identical implementation vocabulary: same mutex/atomic-write symbols and mechanism names. **Added-line Jaccard: 0.35** — literal lines differ. The signature of semantic convergence: same approach, same mechanisms, independently written code.
 
-Reading: the convergence is **semantic/architectural, not textual**. The branches cannot see each other — yet independently chose the same files, the same two mechanisms (write-serialization + atomic persistence), and partially overlapping implementation lines. This is the sharpest evidence yet for the shared-priors model: what forking copies is the model's judgment of what the fix should look like. Diversity of surface implementation exists (65% of lines differ); diversity of approach does not (100% file convergence, same mechanism pair).
+Reading: the convergence is **semantic/architectural, not textual**. The branches cannot see each other — yet independently chose the same files, the same two mechanisms (write-serialization + atomic persistence), and partially overlapping implementation lines. This is the sharpest evidence yet for the shared-priors model: what forking copies is the model's judgment of what the fix should look like. Diversity of surface implementation exists (65% of lines differ); diversity of approach does not (shared core files, same mechanism pair).
 
 Methodology note: patch-text comparison is now the quantitative convergence metric for all future cells — file-overlap ratio + added-line Jaccard, reported together since neither alone captures approach-level similarity.
