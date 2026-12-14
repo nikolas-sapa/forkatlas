@@ -1,22 +1,47 @@
 # forkatlas
 
-Measured counterfactual branching for coding agents: when does forking reality beat thinking longer?
+**When does forking reality beat thinking longer?** forkatlas freezes a real coding-agent machine at a decision point, copies it into parallel VM universes on [Boat](https://boat.dev), injects different fix strategies into each, independently verifies the outcomes, and publishes the measurement: time, cost, and — the interesting part — how often parallel branches make the *same* mistake anyway.
 
-**Status: pre-launch, under construction. Data not yet published.**
+## What this is
 
-forkatlas freezes a real coding-agent machine at a decision point, forks it into N parallel VM universes on [Boat](https://boat.dev), verifies what each branch produces in clean isolation, and publishes exactly what parallelism costs and buys: wall-clock, VM dollars, tokens, and failure correlation.
+- **A harness** (`scripts/`, `src/`) that drives the full loop: prepare a broken-project fixture on a Boat VM, capture an exact machine checkpoint, fork N bit-identical copies, independent agents implement divergent strategies, hidden-test verification in clean forks, per-branch manifests.
+- **A study** (`data/runs/`, published at release): branch factors {1, 2} with strategies {minimal-patch, root-cause, test-first, unguided} across task fixtures, measuring verified-pass rates, wall time, VM cost, and branch failure correlation.
 
-See [SPEC.md](SPEC.md) for the technical contract.
+## Why machine-state forking is the point
 
-## Layout
+The fixtures are built so state lives *outside git*: pre-seeded databases, cache state, migration half-completed. Conversation-level fork tools can't carry that. VM-level forking can — and we verified it bit-for-bit (SHA-256 of the file tree matches across forks; see `docs/spike-result.md`). We also verified that Boat's integrated-harness conversation memory survives forking and continues independently in each copy (the MAGENTA-OTTER-7 test, same doc).
 
-- `src/` — harness CLI (`fk`)
-- `fixtures/` — the pilot tasks (cache-race, perf-invariant, dirty-migrate)
-- `ui/` — zero-dependency static replay UI
-- `data/` — raw run data (published after redaction review)
-- `analysis/` — tables and figures for the writeup
-- `docs/` — spike evidence and decisions
+## Hard-won invariants (the interesting engineering)
 
-## Honest scope limits
+- **Prime-leakage detection**: if the check passes before forking, the run is theater — invalidated automatically.
+- **Fork state equality**: every branch's git HEAD + file-tree hash + service-manifest hash must match the checkpoint or the branch verdict is `invalid_fork`.
+- **Test-tamper rejection**: patches touching test/verification paths are rejected before verification.
+- **Hidden verification**: agents iterate against a visible check; verdicts come from a stricter hidden suite running in a separate clean fork. No self-reported success counts.
+- **Correlated failure is a first-class measurement**: branches converging on the same insufficient fix is a result, not noise.
 
-Small task sample. One primary harness. Strategy prompts are an experimental variable, not a claim of optimal use. Token-dollar conversion is approximate under subscription plans. Results do not generalize to all agent work. Prior art in machine forking (E2B, Daytona) and agent session forking exists — the contribution here is the measured study and open dataset, not the primitive.
+## Honest limitations
+
+- Branch drivers in the zero-credential matrix are Devin subagents (SWE-class) driving sandboxes via `boat exec`; results describe this one strong external-driver agent, not Boat's integrated harnesses. The harness-fork memory capability is validated separately (spike evidence) but is not the matrix mechanism.
+- No per-branch token metrics in the zero-credential configuration; VM cost + wall time + verified outcomes are the quantitative axes.
+- Trial-tier concurrency (2 sandboxes) caps branch factor at 2. The N=4 collapse curve is out of scope for this edition.
+- Small task sample; fixtures are synthetic though designed against real failure modes. Results don't generalize to all agent work.
+
+## Reproduce
+
+Requires a Boat account (`boat login`). No LLM API keys needed for the zero-credential driver — the operator session plus subagents supply the intelligence.
+
+```sh
+npm install && npx tsc
+node scripts/devin-run.mjs prepare --task cache-race
+# operator diagnoses (see RUNBOOK.md), then:
+node scripts/devin-run.mjs fork --run data/runs/<runId> --factor 2
+# branch subagents implement strategies, then:
+node scripts/devin-run.mjs verify --run data/runs/<runId>
+node scripts/export-ui-index.mjs && ui/serve.sh   # replay at localhost:8000/ui/
+```
+
+`RUNBOOK.md` has the full matrix procedure. `SPEC.md` has the architecture and amendment history. `docs/spike-result.md` has the fork-fidelity evidence.
+
+## License
+
+MIT (fixture apps and harness). Measurements are published as data, not claims of generality.
