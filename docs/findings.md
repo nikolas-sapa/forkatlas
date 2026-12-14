@@ -59,3 +59,14 @@ Effort data (wall-clock spans from command timestamps):
 - cache-race unguided: 27.0 / 46.5 min — larger spread, consistent with identical-prompt branches still differing in thoroughness
 
 All branches: zero failed commands recorded — status/exitCode semantics need verification before using failure-rate as a signal (possible instrumentation artifact).
+
+## Unguided cell partial verification (2026-12-14, 10:12 UTC)
+
+cache-race unguided r1: **branch 1 PASS** — hidden verification detail: "64 interleaved reads and 4 writes consistent; correctness table satisfied". The unguided branch's deep fix (mutex serialization + atomic writes) genuinely survives the hidden concurrency stress that killed both diverse-strategy branches in cell 1. Branch 2 hit harness_error — verification fork creation starved by the daily-start cap mid-run (only 2-3 slots had trickled free). Branch 2 verdict pending re-verification.
+
+Emerging pattern across cells:
+- diverse r1: convergent SHALLOW failure (both same insufficient fix)
+- dm diverse r2: convergent success (both same startup-repair)
+- unguided r1: branch 1 deep success; branch 2 pending — if pass, convergent-depth success again
+
+Within-cell convergence holds across every measured cell so far, regardless of whether the convergence point is shallow-insufficient or deep-sufficient. The outcome variance is BETWEEN cells (which depth the convergence lands at), not within them.
