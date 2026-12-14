@@ -1206,3 +1206,9 @@ body::after {
 
 /* kill the poisonous flex shorthand — flex-basis 0% was collapsing the strip */
 .branch-timeline { flex: none; width: 100%; min-width: 0; }
+
+/* empty cost meters read as broken instruments — dim them to honest absence */
+.cost-meter:has(i[style*="width:0.00%"]), .cost-meter:has(i[style*="width:0%"]) {
+  opacity: 0.25;
+  border-style: dotted;
+}

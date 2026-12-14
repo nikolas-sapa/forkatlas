@@ -142,3 +142,27 @@ Command-bigram Jaccard across all four verified unguided branches:
 | cross-cell mean | ~0.34 | independent checkpoints |
 
 Honest reading: within-cell behavioral overlap exceeds cross-cell, but cross-cell overlap is far from zero. Command sequences partly reflect generic task-driven exploration (read files, run node, run check) — every competent agent produces similar bigrams regardless of approach. Behavioral-profile overlap is therefore a WEAK convergence signal compared to mechanism selection (MSJ), which isolates the repair decision itself. Reported for completeness; the mechanism-level evidence carries the claim. Notably r2's within-cell behavioral overlap (0.61) exceeds r1's (0.43) even though r2's patch-text overlap is far LOWER — behavior converges more than implementation, consistent with the semantic-not-textual thesis.
+
+## E1 within-checkpoint control + the mechanism matrix (2026-12-14, 14:30 UTC) — the decisive table
+
+E1 result: minimal-patch PASS, unguided FAIL (`{"error":"Unexpected end of JSON input"}` — the torn-write mode). Inverse of the original inversion. But the patch analysis reveals the pass/fail is not the real story. Mechanism matrix across all cache-race branches:
+
+| branch | verdict | write-serial | version-guard | atomic-persist | invalidation | write-through | err-tolerant |
+|---|---|---|---|---|---|---|---|
+| diverse-minimal (cell 1) | FAIL | · | ✓ | · | · | · | · |
+| unguided r1b1 | PASS | ✓ | ✓ | ✓ | · | · | ✓ |
+| unguided r1b2 | PASS | · | ✓ | ✓ | · | ✓ | ✓ |
+| unguided r2b1 | PASS | · | ✓ | · | ✓ | ✓ | · |
+| unguided r2b2 | PASS | · | ✓ | ✓ | ✓ | ✓ | · |
+| minimal E1b1 | PASS | · | ✓ | · | · | · | · |
+| unguided E1b2 | FAIL | · | ✓ | · | ✓ | · | · |
+
+Three findings, in ascending importance:
+
+**1. The hidden verification verdict is controlled by exactly one mechanism: atomic-persistence.** Branches implementing it: 3/3 PASS. Branches without it: mixed (2 PASS, 2 FAIL) — pass/fail is stochastic on the undiagnosed torn-write mode. E1b1 (minimal) passed with the IDENTICAL mechanism profile that failed in cell 1 — same mechanisms, different luck. Single-run hidden verification is noise-dominated for stochastic failure modes; the harness needs repetition (3-5 stress runs, report rate). Methodology upgrade queued.
+
+**2. Version-guard is universal: 7/7 branches implement it.** It is also the mechanism the diagnosis prescribes verbatim. Whether universal because prescribed or because obvious is exactly what E2 (prescriptiveness ablation) discriminates — the symptom-only diagnosis artifact is already staged in fixtures/cache-race/diagnosis-symptom-only.txt.
+
+**3. The depth inversion is real but noisier than first measured, and E1 complicates it honestly.** Atomic-persistence discovery rate: unguided 3/5, guided/minimal 0/2. Direction consistent with the inversion but n is small. Within-checkpoint E1: unguided did NOT discover atomic persistence either — the unguided depth advantage did not replicate in this instance. The strongest surviving claim is not "unguided goes deeper" but: **convergence on the prescription is near-total regardless of strategy text (version-guard 7/7), while the undiagnosed failure mode is discovered only intermittently and unpredictably (3/7) — and that discovery, not the instructions, is what determines survival.** Correlated failure is therefore mechanistically located: branches correlate because they inherit the same diagnosis-bounded search space, and they fail together whenever the true fix lives outside it.
+
+This is a better launch story than the original inversion: it is mechanistic, replicated across 7 branches, honest about noise, and it makes the diagnosis-as-convergence-engine experiment (E2) the obvious next move.
