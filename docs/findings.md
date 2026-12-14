@@ -1,0 +1,34 @@
+# forkatlas — running findings log
+
+Chronological, evidence-linked. Numbers are per-run; final analysis at matrix completion.
+Stratification: promptVersion v1-blind (branches unaware of hidden bar) vs v2-hint (aware it exists).
+
+## Cell log
+
+### cache-race × diverse × factor2 × r1 (fk-devin-mxmw28i2, v1-blind)
+- Both branches pass visible check; both FAIL hidden verification.
+- Failure mode identical: cache-ordering fixed, store-write atomicity missed. Server crashes on torn JSON read under concurrent write+read.
+- **Correlated shallow failure**: divergent strategies (minimal-patch vs root-cause) converged on the same insufficient fix depth.
+
+### dirty-migrate × diverse × factor2 × r1 (fk-devin-mxmy920q, v1-blind)
+- Branch 1 (minimal-patch): PASS — full hidden suite (canonical API, export+sqlite checksums, orphan preservation, restart idempotence). 150 insertions, db.js only.
+- Branch 2: invalid_infrastructure — sandbox stopped mid-work, zero patch. Not a strategy measurement.
+
+### dirty-migrate × diverse × factor2 × r2 (fk-devin-mxn0409w, v2-hint)
+- ALL-PASS. Both branches independently chose idempotent startup-repair confined to db.js (390 vs 311 insertions).
+- **Convergent success**: parallel universes produced the same approach with no coordination.
+
+## Emerging hypothesis (to test against remaining cells)
+
+**For a fixed agent and shared diagnosis, counterfactual branches are strongly correlated in both success and failure.** Forking buys redundancy against stochastic failure (flaky test luck, exploration dead-ends), not cognitive diversity. Practical implication: teams wanting diversity must inject it deliberately — different models, different context windows, genuinely different information — not merely fork.
+
+### Confounds being tracked
+1. Shared diagnosis primes the solution space by design. The measurement is post-diagnosis divergence (implementation-decision layer), not full-task divergence. Framing must be exact about this.
+2. promptVersion stratification: v2-hint compresses the visible/hidden gap. v1 and v2 cells are not naively comparable.
+3. Single agent class (Devin subagents). Cross-agent generality untested.
+4. cache-race baseline is probabilistic (race fixture occasionally passes unmodified) — baseline gate handles it but failure modes may also be probabilistic; pass/fail variance includes fixture noise.
+
+## Open scientific questions the remaining cells can answer
+- Does the unguided arm (identical prompts both branches) converge or diverge? Prediction if hypothesis holds: convergent approach, divergent stochastic outcomes.
+- Does test-first strategy produce deeper fixes than minimal-patch/root-cause? (test-first cells queued)
+- Factor-1 vs factor-2 success rates at equal attempt counts.
