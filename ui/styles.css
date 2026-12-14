@@ -1262,3 +1262,101 @@ h2.section-title, .app-shell h2 {
 /* scrubber joins the 40px gutter — no full-bleed */
 .scrubber-controls { padding-left: 40px; padding-right: 40px; }
 .scrubber-scale { padding-left: 0; padding-right: 0; }
+
+/* ===== convergence telemetry panel — the science instrument ===== */
+.convergence-panel {
+  margin: 0 18px 16px;
+  border: 1px solid var(--ocean);
+  background: var(--paper);
+  background-image: var(--dither-micro);
+  position: relative;
+  padding: 12px 14px 11px;
+}
+.convergence-panel::before {
+  content: "Σ";
+  position: absolute;
+  top: -9px;
+  left: 10px;
+  background: var(--paper);
+  padding: 0 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ocean);
+}
+.convergence-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.convergence-head .k {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.convergence-head .msj {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ocean);
+  font-weight: 500;
+}
+.convergence-gauges { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.cv-gauge {
+  display: grid;
+  grid-template-columns: 74px 1fr 36px;
+  align-items: center;
+  gap: 10px;
+}
+.cv-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.cv-track {
+  height: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  position: relative;
+}
+.cv-track i {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  display: block;
+  background: var(--ocean);
+  background-image: var(--dither-dense);
+}
+.cv-gauge:first-child .cv-track i { background: var(--success); background-image: var(--dither-pass); }
+.cv-val {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-2);
+  text-align: right;
+}
+.mech-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.mech-chip {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+  border: 1px dashed var(--line-strong);
+  padding: 2px 7px;
+}
+.mech-chip--shared {
+  color: var(--success);
+  border: 1px solid var(--success);
+  background-color: var(--success-tint);
+  background-image: var(--dither-pass);
+}
+.convergence-read {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-2);
+  border-top: 1px dotted var(--line);
+  padding-top: 8px;
+  letter-spacing: 0.03em;
+}
+.convergence-read::before { content: "→ "; color: var(--ocean); }

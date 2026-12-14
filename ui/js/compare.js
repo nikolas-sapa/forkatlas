@@ -56,6 +56,7 @@ function compareCard(row) {
         <div class="compare-metric"><span>aggregate VM</span><strong>${formatSeconds(row.totalVmSeconds)}</strong></div>
         <div class="compare-metric"><span>tokens</span><strong>${formatTokens(row.totalTokens)}</strong></div>
       </div>
+      <div class="convergence-panel" data-run-id="${escapeHtml(run.runId)}" hidden></div>
       <p class="compare-winner-copy">${winnerCopy}</p>
     </article>`;
 }
@@ -120,4 +121,43 @@ export function renderComparison(container, runs) {
       ${rows.map(compareCard).join("")}
     </div>
     ${comparisonTable(rows)}`;
+  injectConvergence(container);
+}
+
+async function injectConvergence(container) {
+  const panels = [...container.querySelectorAll(".convergence-panel[data-run-id]")];
+  if (!panels.length) return;
+  let data = null;
+  for (const candidate of ["../data/runs/convergence.json", "./data/runs/convergence.json", "/data/runs/convergence.json"]) {
+    try {
+      const r = await fetch(candidate, { cache: "no-store" });
+      if (r.ok) { data = await r.json(); break; }
+    } catch { /* try next */ }
+  }
+  if (!data?.pairs) return;
+  for (const panel of panels) {
+    const pair = data.pairs.find((p) => p.runId === panel.dataset.runId);
+    if (!pair || pair.msj == null) continue;
+    const shared = pair.mechanisms1.filter((m) => pair.mechanisms2.includes(m));
+    const chips = [...new Set([...pair.mechanisms1, ...pair.mechanisms2])].map((m) => {
+      const both = shared.includes(m);
+      return `<span class="mech-chip ${both ? "mech-chip--shared" : ""}" title="${both ? "both branches" : "one branch only"}">${escapeHtml(m)}</span>`;
+    }).join("");
+    panel.innerHTML = `
+      <div class="convergence-head">
+        <span class="k">convergence telemetry</span>
+        <span class="msj" title="mechanism-set jaccard — share of pre-registered repair mechanisms present in both patches">MSJ ${pair.msj.toFixed(2)}</span>
+      </div>
+      <div class="convergence-gauges">
+        ${[["mechanism", pair.msj], ["files", pair.fileJaccard], ["tokens", pair.tokenJaccard], ["lines", pair.lineJaccard]].map(([label, v]) => `
+        <div class="cv-gauge" title="${label}-level overlap">
+          <span class="cv-label">${label}</span>
+          <div class="cv-track"><i style="width:${(v * 100).toFixed(1)}%"></i></div>
+          <span class="cv-val">${v.toFixed(2)}</span>
+        </div>`).join("")}
+      </div>
+      <div class="mech-chips">${chips}</div>
+      <div class="convergence-read">${pair.msj >= 0.5 && pair.lineJaccard < 0.2 ? "same repair, independently written — semantic convergence" : pair.msj >= 0.5 ? "mechanism convergence with implementation overlap" : "divergent mechanism selection"}</div>`;
+    panel.hidden = false;
+  }
 }

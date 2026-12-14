@@ -77,6 +77,7 @@ export function mechanismReport(runDir, task) {
   return { m1: [...m1], m2: [...m2], msj };
 }
 
+const collected = [];
 for (const runDir of process.argv.slice(2)) {
   const p1 = join(runDir, "patches", "branch-1.patch");
   const p2 = join(runDir, "patches", "branch-2.patch");
@@ -95,4 +96,21 @@ for (const runDir of process.argv.slice(2)) {
   const taskGuess = runDir.includes("mxn") || existsSync(join(runDir, "driver-state.json")) ? "cache-race" : "cache-race";
   const mr = mechanismReport(runDir, taskGuess);
   if (mr) console.log(`  MSJ mechanism-jaccard=${mr.msj.toFixed(2)}  b1=[${mr.m1.join(",")}]  b2=[${mr.m2.join(",")}]`);
+  const runId = runDir.split("/").pop();
+  collected.push({
+    runId,
+    fileJaccard: jaccard(a.files, b.files),
+    tokenJaccard: jaccard(a.addedTokens, b.addedTokens),
+    lineJaccard: jaccard(la, lb),
+    msj: mr ? mr.msj : null,
+    mechanisms1: mr ? mr.m1 : [],
+    mechanisms2: mr ? mr.m2 : [],
+  });
+}
+
+// emit machine-readable convergence data for the UI
+if (collected.length) {
+  const { writeFileSync } = await import("node:fs");
+  writeFileSync("data/runs/convergence.json", JSON.stringify({ generated: new Date().toISOString(), pairs: collected }, null, 2));
+  console.log("convergence.json written:", collected.length, "pairs");
 }
