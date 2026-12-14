@@ -90,13 +90,6 @@ body > * { position: relative; z-index: 1; }
   align-items: center;
   gap: 10px;
 }
-.app-header .brand::before {
-  content: "";
-  width: 12px; height: 12px;
-  background: var(--ocean);
-  /* compass-rose diamond */
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-}
 .header-nav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .header-nav a, .header-nav button {
   font-family: var(--font-mono);
@@ -1806,3 +1799,7 @@ h2.section-title, .app-shell h2 {
   opacity: 0.75;
 }
 .scrubber-track .event-marker.is-past { opacity: 1; }
+
+/* brand mark alignment */
+.brand { gap: 12px; }
+.brand__mark { width: 30px; height: 30px; flex-shrink: 0; }
