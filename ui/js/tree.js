@@ -132,6 +132,10 @@ export class BranchTree {
 
     this.container.innerHTML = `
       <div class="tree-canvas">
+        <span class="sounding" style="left:31%;top:18%">12.4</span>
+        <span class="sounding" style="left:27%;top:52%">9.7</span>
+        <span class="sounding" style="left:33%;top:81%">14.1</span>
+        <span class="sounding" style="left:24%;top:33%">8.2</span>
         <svg class="connector-layer" aria-hidden="true"></svg>
         <div class="root-column">
           <article class="root-node">

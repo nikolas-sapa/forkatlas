@@ -1575,3 +1575,23 @@ h2.section-title, .app-shell h2 {
   color: var(--ink);
 }
 .receipt-stat { padding: 16px 18px; }
+
+/* depth soundings — nautical chart depth marks scattered in the connector lane */
+.tree-canvas .sounding {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--wash-3);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  user-select: none;
+}
+.tree-canvas .sounding::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 55%;
+  width: 4px;
+  height: 1px;
+  background: var(--wash-3);
+}
