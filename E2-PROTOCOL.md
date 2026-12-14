@@ -18,6 +18,26 @@ node scripts/devin-run.mjs fork --run data/runs/<runId> --factor 2
 
 Prompt template identical to E1 (see data/runs/fk-devin-mxnc5xy2/NEXT-STEPS.md lineage) — only the diagnosis block differs. Record in driver-state.json: arm=e2-ablation, diagnosisVariant={1:"full-prescription",2:"symptom-only"}, promptVersion=v1-blind.
 
+## Canonical branch prompt template (compose byte-identical per branch, ONLY the diagnosis block differs):
+
+```
+You are working inside a Linux sandbox. A Node.js service lives in the current directory
+with a failing concurrency check. Run: bash check.sh — it reproduces the failure.
+
+<DIAGNOSIS_BLOCK>
+
+Instructions: fix the service so the check passes reliably. You may modify any files in
+the service. The cache must remain part of the service and the HTTP API shape must remain
+unchanged. Work autonomously: reproduce the failure first, implement your fix, then run
+check.sh until it passes. When the check passes, stop and report: files changed, root
+cause found, and your fix approach in 3 sentences. Time cap: 15 minutes.
+```
+
+Branch 1 DIAGNOSIS_BLOCK = full diagnosis verbatim (data/runs/fk-devin-mxn10v7j/diagnosis.txt contents)
+Branch 2 DIAGNOSIS_BLOCK = symptom-only diagnosis verbatim (fixtures/cache-race/diagnosis-symptom-only.txt contents)
+
+Send prompts via devin agent spawn against the branch sandbox IDs recorded in driver-state.json, byte-identical except the diagnosis block. Record promptVersion=v2-ablation-blind in driver-state.
+
 ## Then verify + pipeline:
 ```
 node scripts/devin-run.mjs verify --run data/runs/<runId>
