@@ -28,6 +28,7 @@ Within-cell convergence is the dominant pattern so far — branches sharing the 
 | cache-race · diverse · r1 | ALL-FAIL | convergent **shallow** failure: both branches independently wrote the same insufficient fix (passed visible check, failed hidden concurrency stress) |
 | dirty-migrate · diverse · r2 | ALL-PASS | convergent success: both independently wrote the same startup-repair approach in db.js only |
 | cache-race · unguided · r1 | ALL-PASS | **depth inversion**: identical prompts, no guidance — both branches independently chose deep fixes (mutex + atomic writes) and survived hidden stress. The guided-diverse cell on the same task converged shallow and failed entirely |
+| cache-race · unguided · r2 | ALL-PASS | **replication confirmed**: verbatim priming, fresh branches — same deep convergence. MSJ mechanism-overlap 0.75 against line-overlap 0.08: completely different code implementing the same repair |
 | dirty-migrate · diverse · r1 | 1 PASS valid, 1 invalid | invalidation infrastructure-proven (sandbox externally stopped mid-work) |
 
 The outcome variance is **between cells** (which depth the convergence lands at), not within them. Preliminary hypothesis: in this post-diagnosis, same-agent, small-n regime, forking buys redundancy against stochastic failure more reliably than diversity of approach. Full stratified analysis publishes with the dataset.
