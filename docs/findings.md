@@ -71,7 +71,19 @@ Emerging pattern across cells:
 
 Within-cell convergence holds across every measured cell so far, regardless of whether the convergence point is shallow-insufficient or deep-sufficient. The outcome variance is BETWEEN cells (which depth the convergence lands at), not within them.
 
-## Quantitative convergence measurement — unguided pair (2026-12-14)
+## Unguided cell complete: the depth-inversion paradox (2026-12-14, 10:23 UTC)
+
+cache-race unguided r1 now fully verified: **BOTH branches PASS** — identical hidden-test details ("64 interleaved reads and 4 writes consistent; correctness table satisfied"). Verified autonomously by the trickle watcher as rolling slots freed.
+
+The cross-cell pattern on the SAME task (cache-race), both arms blind to hidden tests (v1):
+- **diverse r1: ALL-FAIL, convergent shallow** — even the root-cause-instructed branch converged to the same insufficient fix as minimal-patch
+- **unguided r1: ALL-PASS, convergent deep** — both free-choice branches independently chose mutex serialization + atomic writes
+
+Depth inversion: the arm WITH strategic diversity guidance produced the shallow convergence point; the arm WITHOUT any guidance produced the deep one. Hypothesis (n=1 per cell, needs the r2 reps): the minimal-patch instruction anchored the diverse cell's shared priming shallow, and convergence amplified it. Free-choice agents default to their training prior, which for this failure class is a thorough fix. Strategy guidance may move the convergence point DOWN in quality as easily as up.
+
+Caveats: single reps, same agent class throughout, fixtures synthetic. The r2 reps and dm-unguided cell directly test replicability.
+
+## Quantitative convergence measurement — unguided pair (2026-12-14) — unguided pair (2026-12-14)
 
 Patch-text analysis of the two unguided branches (identical prompts, zero strategy guidance):
 
