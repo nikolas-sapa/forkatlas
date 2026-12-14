@@ -932,3 +932,7 @@ svg.connector-layer, .connector-layer {
 
 /* fact labels never wrap */
 .root-fact .k { white-space: nowrap; flex-shrink: 0; }
+
+/* lane bars are inline <i> with left/width % — must be abs-positioned slices */
+.compare-lane__track { position: relative; }
+.compare-lane__bar { position: absolute; top: 0; bottom: 0; height: auto; display: block; }
