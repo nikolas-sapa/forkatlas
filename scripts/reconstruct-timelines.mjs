@@ -64,6 +64,8 @@ for (const run of process.argv.slice(2)) {
     }).join("\n") + "\n";
     const eventsRel = `events/branch-${br.branchIndex}.events.ndjson`;
     writeFileSync(join(dir, eventsRel), events);
+    mkdirSync(join(dir, "branches", "events"), { recursive: true });
+    writeFileSync(join(dir, "branches", "events", `branch-${br.branchIndex}.events.ndjson`), events);
 
     // patch the branch record with real timestamps
     const branchPath = join(dir, "branches", `${br.branchIndex}.json`);
