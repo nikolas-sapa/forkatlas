@@ -32,12 +32,12 @@ if (cmd === "prepare") {
   const factor = parseInt(opt("factor", "2"), 10);
   const s = loadState(runDir);
   const control = new SandboxSafetyController({ boat, dataDir: "data", runId: s.runId });
-  const cp = await checkpoint({ boat, sandboxId: s.sourceSandboxId });
+  const cp = await checkpoint({ boat, sandboxControl: control, sandboxId: s.sourceSandboxId });
   if (cp.checkExitCode === 0) throw new Error("prime leakage: check passes at checkpoint, run invalid");
-  await control.stop(s.sourceSandboxId);
+  await control.stop(s.sourceSandboxId).catch(() => undefined);
   const branches = [];
   for (let i = 1; i <= factor; i++) {
-    const fork = await control.fork({ sourceSandboxId: s.sourceSandboxId, idempotencyKey: `${s.runId}-${i}-devin`, ttlSeconds: 1800, labels: { run: s.runId, role: "branch", branch: String(i) } });
+    const fork = await control.fork({ sourceSandboxId: s.sourceSandboxId, idempotencyKey: `${s.runId}-${i}-1`, ttlSeconds: 1800, labels: { run: s.runId, role: "branch", branch: String(i) } });
     await control.waitReady(fork.id, 120_000);
     const st = await captureRemoteState({ boat, sandboxId: fork.id });
     branches.push({ branchIndex: i, sandboxId: fork.id, hashMatch: st.treeHash === cp.treeHash, gitSha: st.gitSha });

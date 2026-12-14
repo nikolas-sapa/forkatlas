@@ -18,6 +18,11 @@ Matrix cells: tasks {cache-race, dirty-migrate} x factor {1, 2} x reps {1, 2} x 
 5. When all subagents report done: `node scripts/devin-run.mjs verify --run data/runs/<runId>`
 6. `node scripts/export-ui-index.mjs` -> UI picks up the run
 
+## Known driver bugs to fix first (2026-12-14 session)
+- fork phase: ResponseError on fork call — investigate whether checkpoint() already stopped source and whether fork needs exact-state handling; check API error body
+- idempotency key format must end in numeric attempt (fixed in driver)
+- prepare is flaky-pass aware: baseline gate may reject a run, just retry
+
 ## Guards
 - If checkpoint leaks (check passes pre-fork) driver aborts — rewrite prime discipline, don't count the run
 - `boat list` must show 0 sandboxes after each run; if not: `boat stop <id>` each straggler
