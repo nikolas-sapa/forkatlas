@@ -5,6 +5,7 @@
 //   node scripts/devin-run.mjs fork --run <runDir> [--factor 2]
 //   node scripts/devin-run.mjs verify --run <runDir>
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from "node:fs";
+import { execSync } from "node:child_process";
 import { join } from "node:path";
 import * as boat from "../dist/boat.js";
 import { prepareFixtureSandbox, captureRemoteState, capturePatch, checkpoint, SandboxSafetyController } from "../dist/orchestrator.js";
@@ -45,7 +46,7 @@ if (cmd === "prepare") {
     let fork;
     for (let attempt = 1; attempt <= 4; attempt++) {
       try {
-        fork = await control.fork({ sourceSandboxId: s.sourceSandboxId, idempotencyKey: `${s.runId}-${i}-${attempt}`, ttlSeconds: 1800, labels: { run: s.runId, role: "branch", branch: String(i) } });
+        fork = await control.fork({ sourceSandboxId: s.sourceSandboxId, idempotencyKey: `${s.runId}-${i}-${attempt}`, ttlSeconds: 3600, labels: { run: s.runId, role: "branch", branch: String(i) } });
         break;
       } catch (error) {
         if (attempt === 4) throw error;
@@ -65,6 +66,8 @@ if (cmd === "prepare") {
   const control = new SandboxSafetyController({ boat, dataDir: "data", runId: s.runId });
   const results = [];
   for (const br of s.branches) {
+    try { execSync(`boat resume ${br.sandboxId}`, { stdio: "pipe" }); } catch { /* already running is fine */ }
+    await control.waitReady(br.sandboxId, 120_000).catch(() => undefined);
     const patch = await capturePatch({ boat, sandboxId: br.sandboxId, baseGitSha: s.checkpoint.gitSha });
     const fin = await captureRemoteState({ boat, sandboxId: br.sandboxId }).catch(() => undefined);
     await control.stop(br.sandboxId).catch(() => undefined);

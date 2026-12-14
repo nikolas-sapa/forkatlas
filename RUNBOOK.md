@@ -13,7 +13,7 @@ Matrix cells: tasks {cache-race, dirty-migrate} x factor {1, 2} x reps {1, 2} x 
 4. Per branch: spawn a fresh subagent (background) with prompt:
    - the diagnosis text (verbatim)
    - the strategy file content (fixtures/<task>/strategies/<name>.md)
-   - "implement the fix inside sandbox <id> using only: boat exec <id> '<cmd>' (cwd /home/user/workspace/app). Do not modify tests/check/verify files. Iterate until check passes or 15 min."
+   - "implement the fix inside sandbox <id> using ONLY boat exec. NEVER use any other boat subcommand — sandbox lifecycle is operator-controlled (cwd /home/user/workspace/app). Do not modify tests/check/verify files. Iterate until check passes or 15 min."
    - strategy assignment: diverse arm = minimal-patch/root-cause/test-first by branch index; unguided = unguided.md for all
 5. When all subagents report done: `node scripts/devin-run.mjs verify --run data/runs/<runId>`
 6. `node scripts/export-ui-index.mjs` -> UI picks up the run
