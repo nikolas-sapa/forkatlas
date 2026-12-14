@@ -203,6 +203,8 @@ function metaChip(label, value) {
 }
 
 function renderRunHeader(run, analysis) {
+  const eyebrow = document.getElementById("runEyebrow");
+  if (eyebrow) eyebrow.textContent = `survey · ${run.task} · ${run.arm} arm · factor ${run.branchFactor} · rep ${run.rep}`;
   elements.runTitle.textContent = `${run.task} / N=${run.branchFactor}`;
   const model = run.model ? `${run.harness} · ${run.model}` : run.harness;
   elements.runMeta.innerHTML = [
