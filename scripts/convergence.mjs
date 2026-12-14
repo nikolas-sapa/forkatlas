@@ -43,4 +43,7 @@ for (const runDir of process.argv.slice(2)) {
   console.log(`${runDir}:`);
   console.log(`  files changed:  b1=[${[...a.files]}] b2=[${[...b.files]}]  file-jaccard=${jaccard(a.files, b.files).toFixed(2)}`);
   console.log(`  added-token jaccard=${jaccard(a.addedTokens, b.addedTokens).toFixed(2)}  |  sizes: ${a.addedLines.length} vs ${b.addedLines.length} added lines`);
+  const la = new Set(a.addedLines.filter((l) => l.length > 3));
+  const lb = new Set(b.addedLines.filter((l) => l.length > 3));
+  console.log(`  added-line jaccard=${jaccard(la, lb).toFixed(2)}  |  reading: file-level = approach convergence, line-level = implementation divergence`);
 }
