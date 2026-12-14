@@ -1533,3 +1533,45 @@ h2.section-title, .app-shell h2 {
   margin: 22px 0 10px;
 }
 .branch-drawer__body h3:first-child { margin-top: 0; }
+
+/* detail-item real markup: span=label, strong/code=value — block layout */
+.detail-item > span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 5px;
+}
+.detail-item > strong, .detail-item > code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.detail-item > code { font-weight: 400; color: var(--ink-2); }
+/* drawer detail sections breathe */
+.branch-drawer__body .detail-section { padding: 0; border: none; margin-bottom: 24px; }
+.branch-drawer__body .detail-section h3 { margin: 18px 0 10px; }
+
+/* receipt-stat same span+strong pattern — block definition layout */
+.receipt-stat > span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 7px;
+}
+.receipt-stat > strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.receipt-stat { padding: 16px 18px; }
