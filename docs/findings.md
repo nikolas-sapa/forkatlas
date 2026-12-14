@@ -32,3 +32,11 @@ Stratification: promptVersion v1-blind (branches unaware of hidden bar) vs v2-hi
 - Does the unguided arm (identical prompts both branches) converge or diverge? Prediction if hypothesis holds: convergent approach, divergent stochastic outcomes.
 - Does test-first strategy produce deeper fixes than minimal-patch/root-cause? (test-first cells queued)
 - Factor-1 vs factor-2 success rates at equal attempt counts.
+
+## Operational constraint discovered (2026-12-14)
+
+Trial 75-starts/24h rolling cap exhausted by mid-day. Breakdown: ~25 starts on valid matrix cells, remainder burned by driver debugging, retry storms, and probes. Lesson: every probe has a budget cost; the starts-ledger discipline matters. Matrix completion realistically spans 2-3 days at ~6-7 starts per cell (1 create + 2 forks + 2 verify forks + resumes). cache-race unguided r1 verification is queued pending start replenishment; branch patches are captured and snapshots preserved, so the measurement is delayed not lost.
+
+## Unguided arm preliminary observation (pre-verification)
+
+Both unguided branches — identical prompts, identical everything — independently produced deep fixes including atomic-write handling (temp-file + rename / atomic JSON writes). If verification confirms, this STRENGTHENS the convergence hypothesis: even without strategic guidance or awareness of the specific hidden failure mode, the same agent class converges on the same solution depth. Pending verification before counting.
