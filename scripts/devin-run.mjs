@@ -46,7 +46,7 @@ if (cmd === "prepare") {
     let fork;
     for (let attempt = 1; attempt <= 4; attempt++) {
       try {
-        fork = await control.fork({ sourceSandboxId: s.sourceSandboxId, idempotencyKey: `${s.runId}-${i}-${attempt}`, ttlSeconds: 3600, labels: { run: s.runId, role: "branch", branch: String(i) } });
+        fork = await control.fork({ sourceSandboxId: s.sourceSandboxId, idempotencyKey: `${s.runId}-${i}-${attempt}`, ttlSeconds: 1800, labels: { run: s.runId, role: "branch", branch: String(i) } });
         break;
       } catch (error) {
         if (attempt === 4) throw error;
@@ -55,7 +55,7 @@ if (cmd === "prepare") {
     }
     await control.waitReady(fork.id, 120_000);
     const st = await captureRemoteState({ boat, sandboxId: fork.id });
-    branches.push({ branchIndex: i, sandboxId: fork.id, hashMatch: st.treeHash === cp.treeHash, gitSha: st.gitSha });
+    branches.push({ branchIndex: i, sandboxId: fork.id, hashMatch: st.treeHash === cp.treeHash, gitSha: st.gitSha, readyAtMs: Date.now() });
   }
   Object.assign(s, { phase: "branched", checkpoint: cp, branches });
   saveState(runDir, s);
@@ -72,7 +72,7 @@ if (cmd === "prepare") {
     const fin = await captureRemoteState({ boat, sandboxId: br.sandboxId }).catch(() => undefined);
     await control.stop(br.sandboxId).catch(() => undefined);
     const v = await verifyBranch({ boat, sandboxControl: control, fixtureDir: `fixtures/${s.task}`, sourceSandboxId: s.sourceSandboxId, patchText: patch.patchText ?? "", runId: s.runId, branchIndex: br.branchIndex, machineType: "small", ttlSeconds: 900, labels: { run: s.runId } });
-    results.push({ branchIndex: br.branchIndex, verdict: v.verdict, detail: v.detail, patchStat: { files: patch.files, insertions: patch.insertions, deletions: patch.deletions }, finalTreeHash: fin?.treeHash, hashMatch: br.hashMatch });
+    results.push({ branchIndex: br.branchIndex, verdict: v.verdict, detail: v.detail, patchStat: { files: patch.files, insertions: patch.insertions, deletions: patch.deletions }, finalTreeHash: fin?.treeHash, hashMatch: br.hashMatch, verifyEndMs: Date.now(), branchWorkMs: Date.now() - (br.readyAtMs ?? Date.now()) - (v.verifyEndMs - v.verifyStartMs) });
   }
   Object.assign(s, { phase: "verified", results, completedAt: new Date().toISOString() });
   saveState(runDir, s);

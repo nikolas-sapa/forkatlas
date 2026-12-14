@@ -12,6 +12,7 @@ for (const entry of readdirSync(runsDir).sort()) {
   if (!m.completedAt) continue;
   const passes = m.branches.filter((b) => b.verdict === "pass").length;
   const fails = m.branches.filter((b) => b.verdict === "fail").length;
+  const invalid = m.branches.filter((b) => (b.verdict ?? "").startsWith("invalid")).length;
   rows.push({
     run: m.runId.slice(-8),
     task: m.task,
@@ -20,7 +21,8 @@ for (const entry of readdirSync(runsDir).sort()) {
     pass: passes,
     fail: fails,
     other: m.branches.length - passes - fails,
-    correlated: passes === 0 && fails === m.branches.length && m.branches.length > 1 ? "ALL-FAIL" : passes === m.branches.length && m.branches.length > 1 ? "ALL-PASS" : "divergent",
+    invalid,
+    correlated: invalid > 0 ? `${invalid}-INVALID` : passes === 0 && fails === m.branches.length && m.branches.length > 1 ? "ALL-FAIL" : passes === m.branches.length && m.branches.length > 1 ? "ALL-PASS" : "divergent",
   });
 }
 console.log("run      | task          | arm           | N | pass | fail | outcome");
