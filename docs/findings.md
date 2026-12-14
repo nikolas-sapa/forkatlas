@@ -130,3 +130,15 @@ r2 is the cleanest possible demonstration of the methodology's semantic-converge
 Cumulative evidence base for the launch claim: 4 independent unguided branches across 2 cells, all converging on the same mechanism family, all verified in clean forks. The diverse-arm shallow convergence (cell 1) plus the mechanistic hypothesis (instructions narrow the search) now stand on replicated ground.
 
 Next discriminating cells per related-work analysis: E1 within-checkpoint strategy contrast (removes the cross-run confound in the depth-inversion comparison), E2 diagnosis-prescriptiveness ablation (tests whether the diagnosis is the convergence engine).
+
+## Cross-cell behavioral convergence (2026-12-14, 14:05 UTC)
+
+Command-bigram Jaccard across all four verified unguided branches:
+
+| pair | jaccard | relation |
+|---|---|---|
+| r2b1 x r2b2 | 0.61 | within-cell r2 |
+| r1b1 x r1b2 | 0.43 | within-cell r1 |
+| cross-cell mean | ~0.34 | independent checkpoints |
+
+Honest reading: within-cell behavioral overlap exceeds cross-cell, but cross-cell overlap is far from zero. Command sequences partly reflect generic task-driven exploration (read files, run node, run check) — every competent agent produces similar bigrams regardless of approach. Behavioral-profile overlap is therefore a WEAK convergence signal compared to mechanism selection (MSJ), which isolates the repair decision itself. Reported for completeness; the mechanism-level evidence carries the claim. Notably r2's within-cell behavioral overlap (0.61) exceeds r1's (0.43) even though r2's patch-text overlap is far LOWER — behavior converges more than implementation, consistent with the semantic-not-textual thesis.
