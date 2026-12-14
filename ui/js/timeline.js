@@ -65,6 +65,7 @@ export class TimelineScrubber {
       <div class="scrubber-track-wrap">
         <div class="scrubber-track">
           <div class="scrubber-progress"></div>
+          <div class="scrubber-needle"></div>
           ${markers}
           <input class="scrubber-input" type="range" min="0" max="1000" value="1000" aria-label="Scrub run timeline">
         </div>
@@ -79,6 +80,7 @@ export class TimelineScrubber {
     this.buttonText = this.container.querySelector(".replay-button__text");
     this.input = this.container.querySelector(".scrubber-input");
     this.progress = this.container.querySelector(".scrubber-progress");
+    this.needle = this.container.querySelector(".scrubber-needle");
     this.timeOutput = this.container.querySelector(".scrubber-time");
     this.markers = [...this.container.querySelectorAll(".event-marker")];
     this.speedSelect = this.container.querySelector(".speed-select");
@@ -138,6 +140,7 @@ export class TimelineScrubber {
     const progress = clamp((this.currentMs - this.analysis.startMs) / domainMs, 0, 1);
     if (this.input) this.input.value = String(Math.round(progress * 1000));
     if (this.progress) this.progress.style.width = `${(progress * 100).toFixed(2)}%`;
+    if (this.needle) this.needle.style.left = `${(progress * 100).toFixed(2)}%`;
     if (this.timeOutput) this.timeOutput.textContent = formatDurationMs(this.currentMs - this.analysis.startMs);
     for (const marker of this.markers) {
       marker.classList.toggle("is-past", Number(marker.dataset.time) <= this.currentMs);

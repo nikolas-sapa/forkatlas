@@ -1767,3 +1767,42 @@ h2.section-title, .app-shell h2 {
   font-variant-numeric: tabular-nums;
 }
 .compare-primary strong.no-green { color: var(--error); font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* scrubber needle — distinct ocean playhead with diamond cap */
+.scrubber-needle {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 100%;
+  width: 2px;
+  background: var(--ink);
+  z-index: 4;
+  pointer-events: none;
+}
+.scrubber-needle::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 7px; height: 7px;
+  background: var(--ocean);
+  transform: translateX(-50%) rotate(45deg);
+}
+.scrubber-needle::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 5px; height: 5px;
+  background: var(--ink);
+  transform: translateX(-50%) rotate(45deg);
+}
+/* event markers read as ticks not dots */
+.scrubber-track .event-marker {
+  width: 2px !important;
+  height: 8px !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  opacity: 0.75;
+}
+.scrubber-track .event-marker.is-past { opacity: 1; }
