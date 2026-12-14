@@ -3,6 +3,17 @@
 State: harness validated end-to-end (2 live runs in data/runs/), driver committed.
 No credentials anywhere. Cost per run: ~15-25 min wall, <$0.02 VM time, zero tokens.
 
+## Post-verify pipeline (every cell)
+
+After `verify` completes for a run:
+
+1. `node scripts/backfill-history.mjs <runId>` — download per-branch command history (free, stopped sandboxes readable 7 days)
+2. `node scripts/reconstruct-timelines.mjs <runId>` — synthesize real timestamps + events.ndjson into branches/N.json so the replay UI shows true wall-clock data instead of compressed synthetic timestamps
+3. `node scripts/export-ui-index.mjs` — refresh the UI catalog
+4. `node scripts/analyze.mjs` — updated matrix table
+
+Verify-phase in driver already captures history automatically since 2026-12-14; backfill only needed for older cells.
+
 ## One matrix run (repeat per cell)
 
 Matrix cells: tasks {cache-race, dirty-migrate} x factor {1, 2} x reps {1, 2} x arms {diverse, unguided} = 16 runs, ~2-3/day max under trial starts budget (75/day).
