@@ -70,3 +70,14 @@ Emerging pattern across cells:
 - unguided r1: branch 1 deep success; branch 2 pending — if pass, convergent-depth success again
 
 Within-cell convergence holds across every measured cell so far, regardless of whether the convergence point is shallow-insufficient or deep-sufficient. The outcome variance is BETWEEN cells (which depth the convergence lands at), not within them.
+
+## Quantitative convergence measurement — unguided pair (2026-12-14)
+
+Patch-text analysis of the two unguided branches (identical prompts, zero strategy guidance):
+
+- **File-level convergence: 100%.** Both branches modified exactly `cache.js`, `server.js`, `store.js` — the same three files, no more, no less. Branch 1 additionally extracted the mutex into `mutex.js` (sole structural divergence).
+- **Added-line Jaccard: 0.353** (53/150 lines). Moderate textual overlap.
+
+Reading: the convergence is **semantic/architectural, not textual**. The branches cannot see each other — yet independently chose the same files, the same two mechanisms (write-serialization + atomic persistence), and partially overlapping implementation lines. This is the sharpest evidence yet for the shared-priors model: what forking copies is the model's judgment of what the fix should look like. Diversity of surface implementation exists (65% of lines differ); diversity of approach does not (100% file convergence, same mechanism pair).
+
+Methodology note: patch-text comparison is now the quantitative convergence metric for all future cells — file-overlap ratio + added-line Jaccard, reported together since neither alone captures approach-level similarity.
