@@ -40,3 +40,22 @@ Trial 75-starts/24h rolling cap exhausted by mid-day. Breakdown: ~25 starts on v
 ## Unguided arm preliminary observation (pre-verification)
 
 Both unguided branches — identical prompts, identical everything — independently produced deep fixes including atomic-write handling (temp-file + rename / atomic JSON writes). If verification confirms, this STRENGTHENS the convergence hypothesis: even without strategic guidance or awareness of the specific hidden failure mode, the same agent class converges on the same solution depth. Pending verification before counting.
+
+## Behavioral-path analysis (2026-12-14, command-history mining, preliminary)
+
+Boat retains 7-day command history per sandbox, readable while stopped, zero cost. Backfilled for all devin cells (19-37 commands/branch after pagination fix — default page size is 20, wrapper now paginates to completion).
+
+Command-sequence signatures across branches within each run:
+- behavior-profile jaccard (command-type distributions): **0.75-0.86** — branches work with nearly identical behavioral rhythms (write-file / run-check iteration loops dominate)
+- files-read overlap: **0.00-0.29** — branches explored *different* files/paths despite convergent outcomes
+
+Caveats: regex-based classification is rough; agents primarily write via base64 heredocs so read-signals are undercounted; operator setup commands approximate-trimmed (first 6). Do not over-interpret — treat as directional.
+
+Directional reading: same working style, divergent exploration paths, convergent solutions. The convergence is not in the process details but in the outcome — which strengthens the "shared priors" interpretation: what branches share is the *model's judgment of what the right fix looks like*, not the search path.
+
+Effort data (wall-clock spans from command timestamps):
+- cache-race diverse: 22.9 / 106.1 min (branch2 span inflated — includes the externally-stopped truncation window; treat as invalid)
+- dirty-migrate r2: 22.2 / 23.3 min — tight convergence in effort too
+- cache-race unguided: 27.0 / 46.5 min — larger spread, consistent with identical-prompt branches still differing in thoroughness
+
+All branches: zero failed commands recorded — status/exitCode semantics need verification before using failure-rate as a signal (possible instrumentation artifact).
