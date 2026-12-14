@@ -18,10 +18,11 @@ Matrix cells: tasks {cache-race, dirty-migrate} x factor {1, 2} x reps {1, 2} x 
 5. When all subagents report done: `node scripts/devin-run.mjs verify --run data/runs/<runId>`
 6. `node scripts/export-ui-index.mjs` -> UI picks up the run
 
-## Known driver bugs to fix first (2026-12-14 session)
-- fork phase: ResponseError on fork call — investigate whether checkpoint() already stopped source and whether fork needs exact-state handling; check API error body
-- idempotency key format must end in numeric attempt (fixed in driver)
-- prepare is flaky-pass aware: baseline gate may reject a run, just retry
+## Fixed driver bugs (2026-12-14)
+- checkpoint re-run on stopped source -> 409; now checkpoint state saved immediately, phase resumable
+- idempotency key reuse across debugging attempts -> 409 idempotency_key_reused; keys now attempt-scoped
+- fork raced snapshot finalization after checkpoint stop; 4x12s retry added
+- baseline gate flaky-pass: race fixture sometimes passes; retry prepare, gate is correct
 
 ## Guards
 - If checkpoint leaks (check passes pre-fork) driver aborts — rewrite prime discipline, don't count the run
