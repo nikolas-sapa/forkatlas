@@ -1642,3 +1642,65 @@ h2.section-title, .app-shell h2 {
 }
 /* event markers (legend-colored dots) stay small */
 .event-marker { width: 7px; height: 7px; margin-right: 8px; flex-shrink: 0; align-self: center; }
+
+/* ===== hero metric — the winner instrument readout ===== */
+.hero-metric {
+  border: 1px solid var(--ocean);
+  background: var(--paper);
+  background-image: var(--dither-micro);
+  padding: 14px 18px 12px;
+  position: relative;
+  display: inline-block;
+  min-width: 300px;
+  box-shadow: 3px 3px 0 0 var(--wash-2);
+  margin-top: 14px;
+}
+.hero-metric::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: -1px;
+  width: 8px; height: 8px;
+  border-top: 2px solid var(--ocean);
+  border-left: 2px solid var(--ocean);
+}
+.hero-metric::after {
+  content: "";
+  position: absolute;
+  bottom: -1px; right: -1px;
+  width: 8px; height: 8px;
+  border-bottom: 2px solid var(--ocean);
+  border-right: 2px solid var(--ocean);
+}
+.hero-metric__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 8px;
+}
+.hero-metric__value {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.hero-metric__value.no-green { color: var(--error); font-size: 22px; }
+.hero-metric__subvalue {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ocean);
+  margin-left: 12px;
+  vertical-align: baseline;
+  letter-spacing: 0.04em;
+}
+.hero-metric__subvalue::before {
+  content: "◈ ";
+  color: var(--wash-3);
+}
