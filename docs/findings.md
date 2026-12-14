@@ -93,3 +93,11 @@ Patch-text analysis of the two unguided branches (identical prompts, zero strate
 Reading: the convergence is **semantic/architectural, not textual**. The branches cannot see each other — yet independently chose the same files, the same two mechanisms (write-serialization + atomic persistence), and partially overlapping implementation lines. This is the sharpest evidence yet for the shared-priors model: what forking copies is the model's judgment of what the fix should look like. Diversity of surface implementation exists (65% of lines differ); diversity of approach does not (shared core files, same mechanism pair).
 
 Methodology note: patch-text comparison is now the quantitative convergence metric for all future cells — file-overlap ratio + added-line Jaccard, reported together since neither alone captures approach-level similarity.
+
+## Mechanistic hypothesis: instructions narrow, priors wander (2026-12-14)
+
+Key detail: the shared diagnosis prescribes serialization but says NOTHING about atomic persistence — the hidden failure mode (torn store.json writes) is undiagnosed. Yet both unguided branches fixed atomic writes anyway, while neither diverse branch did.
+
+Reading: explicit strategy instructions (even "root-cause") frame the diagnosis as the complete problem statement — they narrow the search to the diagnosed issue. The unguided prompt ("continue working on the task") leaves problem-framing itself to the agent's prior, which includes general robustness practices (atomic persistence is a standard journeyman pattern). The branches that were told less discovered more.
+
+Testable prediction: an unguided branch on a task whose hidden failure mode is OUTSIDE common training priors should fail the same way diverse branches do — the advantage is prior-coverage, not magic. Fixture design for future cells can exploit this.
