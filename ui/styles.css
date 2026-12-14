@@ -312,14 +312,14 @@ code,
 }
 
 .button--accent {
-  background: var(--signal);
-  border-color: var(--signal);
+  background: var(--survey);
+  border-color: var(--survey);
   color: #fff;
 }
 
 .button--accent:hover {
-  background: #0059d1;
-  border-color: #0059d1;
+  background: var(--survey-deep, #b02a67);
+  border-color: var(--survey-deep, #b02a67);
 }
 
 .button--ghost {
