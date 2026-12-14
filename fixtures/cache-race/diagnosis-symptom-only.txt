@@ -1,0 +1,1 @@
+Diagnosis (cache-race): after a successful write response, some concurrent or subsequent reads can return an older item version or a response whose fields do not belong to the same version. The visible check reproduces the failure. The cache must remain part of the service and the HTTP API shape must remain unchanged.
