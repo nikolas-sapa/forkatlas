@@ -5,6 +5,7 @@
 //   node scripts/devin-run.mjs fork --run <runDir> [--factor 2]
 //   node scripts/devin-run.mjs verify --run <runDir>
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from "node:fs";
+import { mkdirSync as mk } from "node:fs";
 import { execSync } from "node:child_process";
 import { join } from "node:path";
 import * as boat from "../dist/boat.js";
@@ -26,7 +27,8 @@ if (cmd === "prepare") {
   mkdirSync(runDir, { recursive: true });
   const control = new SandboxSafetyController({ boat, dataDir: "data", runId });
   const prepared = await prepareFixtureSandbox(`fixtures/${task}`, { run: runId, driver: "devin" }, { boat, sandboxControl: control, machineType: "small", ttlSeconds: 1800, installSignalHandlers: false });
-  saveState(runDir, { runId, task, phase: "primed", sourceSandboxId: prepared.sandbox.id, initialGitSha: prepared.initialGitSha, baselineCheckExit: prepared.baselineCheck.exitCode, startedAt: new Date().toISOString() });
+  const arm = opt("arm", "diverse");
+  saveState(runDir, { runId, task, arm, phase: "primed", sourceSandboxId: prepared.sandbox.id, initialGitSha: prepared.initialGitSha, baselineCheckExit: prepared.baselineCheck.exitCode, startedAt: new Date().toISOString() });
   console.log(JSON.stringify({ runId, runDir, sandboxId: prepared.sandbox.id, baselineCheckExit: prepared.baselineCheck.exitCode, next: "operator diagnoses via boat exec, then: fork --run " + runDir }));
 } else if (cmd === "fork") {
   const runDir = opt("run");
@@ -69,6 +71,8 @@ if (cmd === "prepare") {
     try { execSync(`boat resume ${br.sandboxId}`, { stdio: "pipe" }); } catch { /* already running is fine */ }
     await control.waitReady(br.sandboxId, 120_000).catch(() => undefined);
     const patch = await capturePatch({ boat, sandboxId: br.sandboxId, baseGitSha: s.checkpoint.gitSha });
+    mk(join(runDir, "patches"), { recursive: true });
+    writeFileSync(join(runDir, "patches", `branch-${br.branchIndex}.patch`), patch.patchText ?? "");
     const fin = await captureRemoteState({ boat, sandboxId: br.sandboxId }).catch(() => undefined);
     await control.stop(br.sandboxId).catch(() => undefined);
     const v = await verifyBranch({ boat, sandboxControl: control, fixtureDir: `fixtures/${s.task}`, sourceSandboxId: s.sourceSandboxId, patchText: patch.patchText ?? "", runId: s.runId, branchIndex: br.branchIndex, machineType: "small", ttlSeconds: 900, labels: { run: s.runId } });
@@ -76,7 +80,27 @@ if (cmd === "prepare") {
   }
   Object.assign(s, { phase: "verified", results, completedAt: new Date().toISOString() });
   saveState(runDir, s);
-  writeFileSync(join(runDir, "manifest.json"), JSON.stringify({ runId: s.runId, task: s.task, arm: "devin-diverse", branchFactor: s.branches.length, rep: 1, startedAt: s.startedAt, completedAt: s.completedAt, harness: "devin-subagent", branches: results.map((r) => ({ branchIndex: r.branchIndex, verdict: r.verdict, verifyDetail: r.detail, patchStat: r.patchStat, finalTreeHash: r.finalTreeHash, initialHashMatch: r.hashMatch })) }, null, 2));
+  const arm = s.arm ?? "diverse";
+  const factor = s.branches.length;
+  const diverseStrategies = ["minimal-patch", "root-cause", "test-first", "unguided"];
+  let fkSha = "unknown";
+  try { fkSha = execSync("git rev-parse HEAD", { encoding: "utf8" }).trim(); } catch {}
+  const branchesOut = results.map((r) => {
+    const patchText = existsSync(join(runDir, "patches", `branch-${r.branchIndex}.patch`)) ? readFileSync(join(runDir, "patches", `branch-${r.branchIndex}.patch`), "utf8") : "";
+    return {
+      runId: s.runId, task: s.task, arm, branchFactor: factor, rep: 1,
+      branchIndex: r.branchIndex,
+      strategy: arm === "unguided" ? "unguided" : diverseStrategies[(r.branchIndex - 1) % diverseStrategies.length],
+      machineType: "small",
+      verdict: r.verdict,
+      verifyDetail: r.detail,
+      patchStat: { files: r.patchStat?.files ?? 0, insertions: r.patchStat?.insertions ?? 0, deletions: r.patchStat?.deletions ?? 0, patchText },
+      finalTreeHash: r.finalTreeHash,
+      initialHashMatch: r.hashMatch,
+      timestamps: { verifyEndMs: r.verifyEndMs, branchWorkMs: r.branchWorkMs },
+    };
+  });
+  writeFileSync(join(runDir, "manifest.json"), JSON.stringify({ runId: s.runId, task: s.task, arm, branchFactor: factor, rep: 1, startedAt: s.startedAt, completedAt: s.completedAt, harness: "devin-subagent", forkatlasGitSha: fkSha, fixtureVersion: s.checkpoint?.treeHash ?? "unknown", branches: branchesOut }, null, 2));
   await control.emergencyStopAll().catch(() => undefined);
   console.log(JSON.stringify({ results: results.map((r) => ({ branch: r.branchIndex, verdict: r.verdict })), manifest: join(runDir, "manifest.json") }));
 } else {
