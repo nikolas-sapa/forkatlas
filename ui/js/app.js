@@ -200,6 +200,25 @@ function destroyReplayArtifacts() {
   closeDrawer();
 }
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function countUpDuration(el, targetMs) {
+  if (!Number.isFinite(targetMs) || reduceMotion) {
+    el.textContent = formatDurationMs(targetMs);
+    return;
+  }
+  const durationReal = 1100;
+  const start = performance.now();
+  function tick(now) {
+    const t = Math.min(1, (now - start) / durationReal);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = formatDurationMs(Math.round(targetMs * eased));
+    if (t < 1) requestAnimationFrame(tick);
+    else el.textContent = formatDurationMs(targetMs);
+  }
+  requestAnimationFrame(tick);
+}
+
 function metaChip(label, value) {
   return `<span class="meta-chip">${escapeHtml(label)} <strong>${escapeHtml(value ?? "—")}</strong></span>`;
 }
@@ -221,7 +240,7 @@ function renderRunHeader(run, analysis) {
   ].join("");
 
   if (analysis.winner) {
-    elements.heroGreenTime.textContent = formatDurationMs(analysis.wallClockToFirstGreenMs);
+    countUpDuration(elements.heroGreenTime, analysis.wallClockToFirstGreenMs);
     elements.heroGreenTime.classList.remove("no-green");
     elements.heroGreenBranch.textContent = `B${analysis.winner.branchIndex} · ${analysis.winner.strategy}`;
   } else {
