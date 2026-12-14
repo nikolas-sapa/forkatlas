@@ -203,6 +203,7 @@ function destroyReplayArtifacts() {
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function countUpDuration(el, targetMs) {
+  if (el._countUpRaf) cancelAnimationFrame(el._countUpRaf);
   if (!Number.isFinite(targetMs) || reduceMotion) {
     el.textContent = formatDurationMs(targetMs);
     return;
@@ -213,10 +214,10 @@ function countUpDuration(el, targetMs) {
     const t = Math.min(1, (now - start) / durationReal);
     const eased = 1 - Math.pow(1 - t, 3);
     el.textContent = formatDurationMs(Math.round(targetMs * eased));
-    if (t < 1) requestAnimationFrame(tick);
-    else el.textContent = formatDurationMs(targetMs);
+    if (t < 1) el._countUpRaf = requestAnimationFrame(tick);
+    else { el.textContent = formatDurationMs(targetMs); el._countUpRaf = null; }
   }
-  requestAnimationFrame(tick);
+  el._countUpRaf = requestAnimationFrame(tick);
 }
 
 function metaChip(label, value) {
