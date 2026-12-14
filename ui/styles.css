@@ -1803,3 +1803,22 @@ h2.section-title, .app-shell h2 {
 /* brand mark alignment */
 .brand { gap: 12px; }
 .brand__mark { width: 30px; height: 30px; flex-shrink: 0; }
+
+/* meta-chip truncation — strong not b; fixture hash yields first */
+.run-meta { display: flex; flex-wrap: wrap; gap: 8px; max-width: calc(100vw - 80px); }
+.meta-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.meta-chip strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 300px;
+  display: inline-block;
+  vertical-align: bottom;
+}
