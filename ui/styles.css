@@ -1595,3 +1595,50 @@ h2.section-title, .app-shell h2 {
   height: 1px;
   background: var(--wash-3);
 }
+
+/* ===== event stream — the terminal log instrument ===== */
+.event-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  background-image: var(--dither-micro);
+  max-height: 340px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+}
+.event-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 12px;
+  border-bottom: 1px dotted var(--line);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+.event-list li:last-child { border-bottom: none; }
+.event-list li:hover { background: var(--wash); }
+.event-list li strong {
+  font-weight: 400;
+  color: var(--ink-2);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.event-list li strong::before {
+  content: "$";
+  color: var(--ocean);
+  margin-right: 8px;
+  font-weight: 500;
+}
+.event-list li span {
+  color: var(--faint);
+  font-size: 9.5px;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+/* event markers (legend-colored dots) stay small */
+.event-marker { width: 7px; height: 7px; margin-right: 8px; flex-shrink: 0; align-self: center; }
