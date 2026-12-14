@@ -57,32 +57,12 @@ const html = `<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 body { padding: 40px 44px; font-family: var(--font-mono); position: relative; }
-body::after {
-  content: "  ·  \a  ↑ N\a← W + E →\a  ↓ S\a  ·  ";
-  position: fixed;
-  right: 60px;
-  top: 36px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.3;
-  white-space: pre;
-  text-align: center;
-  color: var(--wash-3);
-  pointer-events: none;
-}
-body::before {
-  content: "";
-  position: fixed;
-  right: 46px;
-  top: 24px;
-  width: 92px; height: 92px;
-  border: 1px dashed var(--wash-3);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-}
+
 .mtx-title { font-size: 10.5px; letter-spacing: 0.22em; color: var(--dim); text-transform: uppercase; margin-bottom: 4px; display: flex; align-items: baseline; white-space: nowrap; overflow: hidden; max-width: 62%; }
 .mtx-title::after { content: " ─┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈"; color: var(--wash-3); flex: 1; overflow: hidden; letter-spacing: -0.05em; }
+
+.mtx-headrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.mtx-compass { width: 74px; height: 74px; flex-shrink: 0; }
 .mtx-title::before { content: "// "; color: var(--blue-bright); }
 h1 { font-family: var(--font-display); font-size: 24px; font-weight: 500; color: var(--ink); margin: 0 0 6px; }
 .mtx-sub { font-size: 12px; color: var(--dim); margin-bottom: 22px; max-width: 720px; line-height: 1.6; }
@@ -102,7 +82,18 @@ td.vd { white-space: nowrap; font-size: 11px; }
 .mtx-key { margin-top: 14px; font-size: 10.5px; color: var(--dim); letter-spacing: 0.06em; }
 </style></head><body>
 <div class="crt"></div>
-<div class="mtx-title">mechanism convergence matrix</div>
+<div class="mtx-headrow">
+  <div class="mtx-title">mechanism convergence matrix</div>
+  <svg class="mtx-compass" viewBox="0 0 92 92" aria-hidden="true">
+    <circle cx="46" cy="46" r="44" fill="none" stroke="#c2c9e6" stroke-dasharray="3 4"/>
+    <text x="46" y="14" text-anchor="middle" font-size="10" fill="#8891b8" font-family="IBM Plex Mono, monospace">N</text>
+    <text x="46" y="86" text-anchor="middle" font-size="10" fill="#8891b8" font-family="IBM Plex Mono, monospace">S</text>
+    <text x="10" y="50" text-anchor="middle" font-size="10" fill="#8891b8" font-family="IBM Plex Mono, monospace">W</text>
+    <text x="82" y="50" text-anchor="middle" font-size="10" fill="#8891b8" font-family="IBM Plex Mono, monospace">E</text>
+    <path d="M46 22v48M22 46h48" stroke="#e0e3f2"/>
+    <path d="M46 30 50 46 46 62 42 46Z" fill="#263fa9" opacity="0.85"/>
+  </svg>
+</div>
 <h1>&#9632; = mechanism present in branch patch</h1>
 <div class="mtx-sub">cache-race fixture, all verified cells. Detectors are deterministic regex over patch text per docs/convergence-methodology.md (operational labels, pre-registration audit pending). Verdicts from clean-fork hidden verification.</div>
 <table class="mtx">
