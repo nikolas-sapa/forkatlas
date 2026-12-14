@@ -1360,3 +1360,39 @@ h2.section-title, .app-shell h2 {
   letter-spacing: 0.03em;
 }
 .convergence-read::before { content: "→ "; color: var(--ocean); }
+
+/* verification stamp — hidden-test evidence inline */
+.verify-stamp {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--dim);
+  letter-spacing: 0.02em;
+  border-left: 1px solid var(--line-strong);
+  padding-left: 10px;
+  margin-left: 2px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ascii trailing rules — eyebrows end in box-drawn leaders */
+.eyebrow {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 100%;
+}
+.eyebrow::after {
+  content: " ─┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈";
+  color: var(--wash-3);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  letter-spacing: -0.05em;
+}
+/* the section-lead eyebrows get gutter on the rule too */
+.app-shell .eyebrow { padding-right: 40px; }

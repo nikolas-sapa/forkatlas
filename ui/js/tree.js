@@ -124,6 +124,7 @@ export class BranchTree {
           </div>
           <div class="branch-card__verdict">
             <span class="verdict-pill verdict-pill--${verdict}">${verdictIcon(branch.verdict)}${escapeHtml(verdictLabel(branch))}</span>
+            ${branch.verifyDetail ? `<span class="verify-stamp" title="hidden verification detail">${escapeHtml(String(branch.verifyDetail).slice(0, 110))}</span>` : ""}
             ${isWinner ? `<span class="winner-tag">${crownIcon()}winner</span>` : `<span class="winner-tag" aria-hidden="true" style="visibility:hidden">winner</span>`}
           </div>
         </article>`;
