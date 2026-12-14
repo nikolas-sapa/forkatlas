@@ -1,0 +1,80 @@
+[
+  {
+    "id": "verify-unguided-cr",
+    "kind": "verify",
+    "run": "fk-devin-mxn10v7j",
+    "cost": 3,
+    "status": "pending",
+    "note": "patches captured, snapshots preserved — pure verification"
+  },
+  {
+    "id": "patch-recovery",
+    "kind": "recover",
+    "cost": 6,
+    "status": "pending",
+    "note": "resume each old branch once, capture diff text: mw28i2 x2, my920q x2, n0409w x2"
+  },
+  {
+    "id": "cr-unguided-r2",
+    "kind": "cell",
+    "fixture": "cache-race",
+    "arm": "unguided",
+    "factor": 2,
+    "rep": 2,
+    "cost": 7,
+    "status": "pending"
+  },
+  {
+    "id": "dm-unguided-r1",
+    "kind": "cell",
+    "fixture": "dirty-migrate",
+    "arm": "unguided",
+    "factor": 2,
+    "rep": 1,
+    "cost": 7,
+    "status": "pending"
+  },
+  {
+    "id": "cr-diverse-r2",
+    "kind": "cell",
+    "fixture": "cache-race",
+    "arm": "diverse",
+    "factor": 2,
+    "rep": 2,
+    "cost": 7,
+    "status": "pending"
+  },
+  {
+    "id": "dm-diverse-r3",
+    "kind": "cell",
+    "fixture": "dirty-migrate",
+    "arm": "diverse",
+    "factor": 2,
+    "rep": 3,
+    "cost": 7,
+    "status": "pending",
+    "note": "replaces invalidated r1 measurement"
+  },
+  {
+    "id": "cr-factor1-r1",
+    "kind": "cell",
+    "fixture": "cache-race",
+    "arm": "solo",
+    "factor": 1,
+    "rep": 1,
+    "cost": 4,
+    "status": "pending",
+    "note": "single-branch control"
+  },
+  {
+    "id": "dm-factor1-r1",
+    "kind": "cell",
+    "fixture": "dirty-migrate",
+    "arm": "solo",
+    "factor": 1,
+    "rep": 1,
+    "cost": 4,
+    "status": "pending",
+    "note": "single-branch control"
+  }
+]

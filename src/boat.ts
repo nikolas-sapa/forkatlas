@@ -526,3 +526,7 @@ export async function getCommandHistory(sandboxId: string): Promise<unknown[]> {
   }
   return all;
 }
+
+export async function getLimits(): Promise<Record<string, unknown>> {
+  return (await api().limits()) as unknown as Record<string, unknown>;
+}
