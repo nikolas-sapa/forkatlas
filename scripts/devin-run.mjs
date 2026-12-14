@@ -67,7 +67,13 @@ if (cmd === "prepare") {
   const s = loadState(runDir);
   const control = new SandboxSafetyController({ boat, dataDir: "data", runId: s.runId });
   const results = [];
+  const prior = new Map((s.results ?? []).filter((r) => r.verdict === "pass" || r.verdict === "fail").map((r) => [r.branchIndex, r]));
   for (const br of s.branches) {
+    if (prior.has(br.branchIndex)) {
+      console.log(`branch ${br.branchIndex}: reusing prior verdict ${prior.get(br.branchIndex).verdict} (skipping re-verification)`);
+      results.push(prior.get(br.branchIndex));
+      continue;
+    }
     try { execSync(`boat resume ${br.sandboxId}`, { stdio: "pipe" }); } catch { /* already running is fine */ }
     await control.waitReady(br.sandboxId, 120_000).catch(() => undefined);
     try {
