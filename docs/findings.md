@@ -101,3 +101,13 @@ Key detail: the shared diagnosis prescribes serialization but says NOTHING about
 Reading: explicit strategy instructions (even "root-cause") frame the diagnosis as the complete problem statement — they narrow the search to the diagnosed issue. The unguided prompt ("continue working on the task") leaves problem-framing itself to the agent's prior, which includes general robustness practices (atomic persistence is a standard journeyman pattern). The branches that were told less discovered more.
 
 Testable prediction: an unguided branch on a task whose hidden failure mode is OUTSIDE common training priors should fail the same way diverse branches do — the advantage is prior-coverage, not magic. Fixture design for future cells can exploit this.
+
+## Smoking gun: the shallow patch is the diagnosis, verbatim (2026-12-14)
+
+Patch recovery (mw28i2 branch 1, diverse/minimal-patch FAIL) shows the fix is a literal implementation of the diagnosis prescription: the diagnosis said "single-write ordering or version-checked fill" and the patch implements exactly `canUseSnapshot` version-checked fills — and nothing else. No mutex serialization of store writes, no atomic persistence. The agent implemented the diagnosis, not the fix.
+
+This is the mechanism made visible: the bounded prompt (diagnosis + strategy) became the boundary of the search space. The unguided branches — same diagnosis, no strategy frame — went beyond it to atomic writes the diagnosis never mentioned. Evidence quality: direct patch-text comparison, not inference.
+
+Size signal as a depth proxy: shallow diverse patch ~3.4k chars; deep unguided patches ~11k chars. Patch size correlates with verification outcome across these cells — worth testing as a cheap predictor in the full matrix.
+
+Operational note: resume counts against the starts budget (empirically confirmed — one resume dropped remaining from 1 to 0). Patch recovery is NOT free; budget it like verification.
