@@ -901,3 +901,34 @@ button {
   color: var(--ink);
   margin: 0 0 14px;
 }
+
+/* grid placement: connector-layer is abs-positioned and out of flow,
+   so auto-placement collapses — pin columns explicitly */
+.root-column { grid-column: 1; grid-row: 1; }
+.branches-column { grid-column: 3; grid-row: 1; }
+svg.connector-layer, .connector-layer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0;
+}
+
+/* long hashes must not spill the cream card */
+.root-fact .v { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.root-node, .branch-card { overflow-wrap: anywhere; }
+
+/* branch card content density */
+.branch-card__main .files, .branch-card__meta { line-height: 1.5; }
+
+/* svg icon sizing net — every inline icon glyph constrained */
+.winner-tag svg, .verdict-pill svg, .branch-state svg, .meta-chip svg,
+.detail-item svg, .compare-badge svg, .empty-state svg { width: 11px; height: 11px; flex-shrink: 0; }
+.verdict-pill { white-space: nowrap; align-items: center; }
+.branch-card__verdict { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.winner-tag { display: inline-flex; align-items: center; gap: 5px; }
+.winner-tag svg { width: 12px; height: 12px; }
+.empty-state__icon svg { width: 54px !important; height: 54px !important; }
+
+/* fact labels never wrap */
+.root-fact .k { white-space: nowrap; flex-shrink: 0; }

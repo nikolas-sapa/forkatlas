@@ -54,24 +54,25 @@ const head = mechs.map((m) => `<th><span>${m}</span></th>`).join("");
 const html = `<!doctype html>
 <html><head><meta charset="utf-8"><title>forkatlas — mechanism matrix</title>
 <link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-body { padding: 28px 34px; }
+body { padding: 28px 34px; font-family: var(--font-mono); }
 .mtx-title { font-size: 11px; letter-spacing: 0.22em; color: var(--dim); text-transform: uppercase; margin-bottom: 4px; }
 .mtx-title::before { content: "// "; color: var(--blue-bright); }
-h1 { font-size: 20px; font-weight: 500; color: var(--ink); margin: 0 0 6px; }
+h1 { font-family: var(--font-display); font-size: 24px; font-weight: 500; color: var(--ink); margin: 0 0 6px; }
 .mtx-sub { font-size: 12px; color: var(--dim); margin-bottom: 22px; max-width: 720px; line-height: 1.6; }
 table.mtx { border-collapse: collapse; border: 1px solid var(--line); }
 table.mtx th { border: 1px solid var(--line); padding: 8px 4px 4px; vertical-align: bottom; height: 120px; }
 table.mtx th span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 9.5px; letter-spacing: 0.12em; color: var(--dim); font-weight: 400; text-transform: uppercase; }
 table.mtx td { border: 1px solid var(--line); text-align: center; padding: 7px 8px; font-size: 13px; }
 td.lbl { text-align: left; font-size: 11.5px; color: var(--ink); white-space: nowrap; letter-spacing: 0.04em; }
-td.hit { color: var(--green); background-image: var(--dither-pass); text-shadow: 0 0 8px currentColor; }
+td.hit { color: var(--success); background-image: var(--dither-pass); text-shadow: 0 0 8px currentColor; }
 td.miss { color: var(--line); }
 td.vd { white-space: nowrap; font-size: 11px; }
-.vp.pass { color: var(--green); }
-.vp.fail { color: var(--red); }
+.vp.pass { color: var(--success); }
+.vp.fail { color: var(--error); }
 .vp { color: var(--dim); }
-.mtx-note { margin-top: 18px; font-size: 11.5px; color: var(--dim); max-width: 760px; line-height: 1.7; border-left: 2px solid var(--blue); padding-left: 14px; }
+.mtx-note { margin-top: 18px; font-size: 11.5px; color: var(--dim); max-width: 760px; line-height: 1.7; border-left: 2px solid var(--ocean); padding-left: 14px; }
 .mtx-note b { color: var(--ink); font-weight: 500; }
 .mtx-key { margin-top: 14px; font-size: 10.5px; color: var(--dim); letter-spacing: 0.06em; }
 </style></head><body>
