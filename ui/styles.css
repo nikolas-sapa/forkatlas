@@ -1704,3 +1704,66 @@ h2.section-title, .app-shell h2 {
   content: "◈ ";
   color: var(--wash-3);
 }
+
+/* ===== compare chips — checkbox hidden, chip is the toggle ===== */
+.compare-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  padding: 7px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  cursor: pointer;
+  user-select: none;
+  border-radius: var(--radius);
+  transition: all .15s var(--ease);
+  position: relative;
+}
+.compare-chip input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0; height: 0;
+  pointer-events: none;
+}
+.compare-chip:hover { border-color: var(--ocean); color: var(--ocean); }
+.compare-chip:has(input:checked) {
+  border-color: var(--ocean);
+  background-image: var(--dither-ocean);
+  color: var(--paper);
+}
+.compare-chip:has(input:checked)::before {
+  content: "◈ ";
+}
+.compare-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: calc(100vw - 80px);
+}
+
+/* compare primary readout — label above value */
+.compare-primary {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.compare-primary span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+.compare-primary strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.compare-primary strong.no-green { color: var(--error); font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; }

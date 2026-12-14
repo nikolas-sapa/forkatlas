@@ -140,7 +140,9 @@ function compareChipLabel(entry) {
   const factor = Number.isInteger(entry.branchFactor) ? `N=${entry.branchFactor}` : "N=?";
   const rep = Number.isInteger(entry.rep) ? `r${entry.rep}` : "r?";
   const sample = entry.sample ? " · SAMPLE" : "";
-  return `${factor} ${rep} · ${entry.task ?? entry.runId}${sample}`;
+  const arm = entry.arm ? `${entry.arm}` : "";
+  const short = String(entry.runId ?? "").replace(/^fk-(devin-)?/, "").slice(-6);
+  return `${factor} ${rep} · ${arm ? arm + " · " : ""}${entry.task ?? entry.runId} · ${short}${sample}`;
 }
 
 function renderComparePicker() {
