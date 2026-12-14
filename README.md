@@ -27,7 +27,7 @@ Within-cell convergence is the dominant pattern so far — branches forked from 
 |---|---|---|
 | cache-race · diverse · r1 | ALL-FAIL | convergent **shallow** failure: both branches independently wrote the same insufficient fix (passed visible check, failed hidden concurrency stress) |
 | dirty-migrate · diverse · r2 | ALL-PASS | convergent success: both independently wrote the same startup-repair approach in db.js only |
-| cache-race · unguided · r1 | 1 PASS, 1 pending | identical prompts, no strategy guidance — branch 1 went deep (mutex + atomic writes) and survived hidden stress: "64 interleaved reads consistent" |
+| cache-race · unguided · r1 | ALL-PASS | **depth inversion**: identical prompts, no guidance — both branches independently chose deep fixes (mutex + atomic writes) and survived hidden stress. The guided-diverse cell on the same task converged shallow and failed entirely |
 | dirty-migrate · diverse · r1 | 1 PASS valid, 1 invalid | invalidation infrastructure-proven (sandbox externally stopped mid-work) |
 
 The outcome variance is **between cells** (which depth the convergence lands at), not within them. Preliminary hypothesis: forking buys redundancy against stochastic failure, not diversity of approach — diversity must be injected deliberately, and even then the shared priming dominates. Full stratified analysis publishes with the dataset.
