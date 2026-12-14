@@ -1,32 +1,34 @@
 # forkatlas launch copy — DRAFT for Nikolas review (not posted)
 
-Angle: measurement discipline + a counterintuitive behavioral finding. Not a product pitch — a "we measured something nobody had measured" post, in the lineage of Anicet's CPU-vs-GPU post.
+Angle: correlated failure as a measured property of forked coding agents. Not a claim that machine forking is new, not a product pitch. The hook is Knight/Leveson: independent implementations of the same specification failed together more often than independence predicted. forkatlas asks the modern version for agents sharing machine state and diagnosis.
 
-## X post draft (single, ~260 chars)
+## X post draft (single)
 
-We forked a running coding agent into parallel VM universes and measured what changes.
+Fresh agents inherited identical post-diagnosis VM state. We changed only their fix instructions.
 
-Answer: nothing you want. Both universes converge — same files, same fix, even when told different strategies.
+They still converged: same files, same shallow fix, same hidden failure.
 
-But the ones told NOTHING went deeper than the ones told how.
+Unguided branches went deeper.
 
-forkatlas — receipts inside.
+forkatlas — measuring correlated failure in forked coding agents.
 
 ## Thread expansion (if doing a thread)
 
-1/ An agent stuck on a bug has 3 plausible fixes. It picks one. What if you could freeze the machine mid-thought and try all three in parallel universes? Boat makes this real — VM-level forks, bit-identical state. We built forkatlas to measure when it's worth it.
+1/ In 1986 Knight and Leveson showed independently written N-version software failed together more often than independence predicted. Modern parallel-agent scaling makes the same independence assumption. forkatlas measures it in coding agents that share post-diagnosis machine state.
 
-2/ First surprise: the universes converge. Different strategies injected per branch — both branches write the same fix. Same 3 files. Token overlap 0.75. Even with zero guidance, two independent copies independently write mutex serialization + atomic writes.
+2/ Setup: stop a broken-project VM after diagnosis, fork the disk state, and start fresh isolated agent sessions with the same diagnosis but different fix instructions. Hidden tests run later in clean verification forks. The machine-forking substrate is not the novelty; the measurement is.
 
-3/ Second surprise — the inversion: branches TOLD how to fix it converged on a shallow patch (the diagnosis implemented verbatim) and failed hidden verification. Branches told NOTHING went beyond the diagnosis and passed. Instructions narrowed the search; free priors wandered further.
+3/ First surprise: convergence. In the cache-race diverse cell, both branches wrote the same insufficient fix and failed hidden concurrency verification. In the quantitatively analyzed unguided pair, added-token Jaccard was 0.75 and added-line Jaccard 0.35: overlapping approach, not copied text.
 
-4/ The measurement discipline is the point: hidden verification in clean forks, prime-leakage detection, test-tamper rejection, correlated failure counted as a first-class result. Cost per experiment: ~$0.02 of VM time, zero token spend.
+4/ Second surprise — the inversion: branches TOLD how to fix it converged on a shallow patch (the diagnosis implemented verbatim) and failed hidden verification. Unguided branches in the measured cell went beyond the diagnosis and passed. Instructions narrowed the search; free priors wandered further. Small n, so this is a preliminary anomaly, not a law.
 
-5/ forkatlas is open: harness, fixtures, dataset, replay instrument. Forking reality buys redundancy, not diversity. If you want diversity, inject it — and even then, watch what the shared priming does.
+5/ The measurement discipline is the point: semantic convergence and correlated failure as primary outcomes; controlled post-diagnosis branches; clean-fork hidden verification; prime-leakage detection; test-tamper rejection. Marginal measured VM cost about $0.02 per experiment, with no direct branch API-token bill in the zero-credential configuration.
+
+6/ forkatlas is open: harness, fixtures, dataset, replay instrument. Forking machine state does not automatically buy diversity; sometimes it buys correlated redundancy. If you want independent hypotheses, inject real diversity — then measure whether you got it.
 
 ## Honest-caveats line (reply or footnote)
 
-n=small, one agent class, synthetic fixtures, trial-tier factor 2. The harness is the reusable contribution; replicate with your own agents.
+n=small, one agent class, synthetic fixtures, trial-tier factor 2. Matrix branches are fresh agent sessions sharing file-tree state plus written diagnosis, not one continuously forked mind. The harness is the reusable contribution; replicate with your own agents.
 
 ## Visuals
 
