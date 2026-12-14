@@ -38,7 +38,7 @@ function segmentClass(segment, branch) {
 function compactPatch(branch) {
   if (!branch.patchStat) return "no patch stat";
   const stat = branch.patchStat;
-  return `${stat.files} files · +${stat.insertions} / −${stat.deletions}`;
+  return `${stat.files} ${stat.files === 1 ? "file" : "files"} · +${stat.insertions} / −${stat.deletions}`;
 }
 
 export function renderLegend(container) {

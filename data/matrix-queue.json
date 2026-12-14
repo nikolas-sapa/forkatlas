@@ -4,7 +4,7 @@
     "kind": "verify",
     "run": "fk-devin-mxn10v7j",
     "cost": 3,
-    "status": "pending",
+    "status": "done",
     "note": "patches captured, snapshots preserved — pure verification"
   },
   {
