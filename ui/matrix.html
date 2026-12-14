@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>forkatlas — mechanism matrix</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body { padding: 28px 34px; }
+.mtx-title { font-size: 11px; letter-spacing: 0.22em; color: var(--dim); text-transform: uppercase; margin-bottom: 4px; }
+.mtx-title::before { content: "// "; color: var(--blue-bright); }
+h1 { font-size: 20px; font-weight: 500; color: var(--ink); margin: 0 0 6px; }
+.mtx-sub { font-size: 12px; color: var(--dim); margin-bottom: 22px; max-width: 720px; line-height: 1.6; }
+table.mtx { border-collapse: collapse; border: 1px solid var(--line); }
+table.mtx th { border: 1px solid var(--line); padding: 8px 4px 4px; vertical-align: bottom; height: 120px; }
+table.mtx th span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 9.5px; letter-spacing: 0.12em; color: var(--dim); font-weight: 400; text-transform: uppercase; }
+table.mtx td { border: 1px solid var(--line); text-align: center; padding: 7px 8px; font-size: 13px; }
+td.lbl { text-align: left; font-size: 11.5px; color: var(--ink); white-space: nowrap; letter-spacing: 0.04em; }
+td.hit { color: var(--green); background-image: var(--dither-pass); text-shadow: 0 0 8px currentColor; }
+td.miss { color: var(--line); }
+td.vd { white-space: nowrap; font-size: 11px; }
+.vp.pass { color: var(--green); }
+.vp.fail { color: var(--red); }
+.vp { color: var(--dim); }
+.mtx-note { margin-top: 18px; font-size: 11.5px; color: var(--dim); max-width: 760px; line-height: 1.7; border-left: 2px solid var(--blue); padding-left: 14px; }
+.mtx-note b { color: var(--ink); font-weight: 500; }
+.mtx-key { margin-top: 14px; font-size: 10.5px; color: var(--dim); letter-spacing: 0.06em; }
+</style></head><body>
+<div class="crt"></div>
+<div class="mtx-title">mechanism convergence matrix</div>
+<h1>&#9632; = mechanism present in branch patch</h1>
+<div class="mtx-sub">cache-race fixture, all verified cells. Detectors are deterministic regex over patch text per docs/convergence-methodology.md (operational labels, pre-registration audit pending). Verdicts from clean-fork hidden verification.</div>
+<table class="mtx">
+<tr><th></th><th><span>write-serialization</span></th><th><span>version-guard</span></th><th><span>atomic-persistence</span></th><th><span>cache-invalidation</span></th><th><span>cache-write-through</span></th><th><span>error-tolerant-json</span></th><th><span>hidden verdict</span></th></tr>
+<tr><td class="lbl">diverse · minimal-patch</td><td class="miss">&#183;</td><td class="hit">&#9632;</td><td class="miss">&#183;</td><td class="miss">&#183;</td><td class="miss">&#183;</td><td class="miss">&#183;</td><td class="vd"><span class="vp fail">[&#10007; FAIL]</span></td></tr>
+<tr><td class="lbl">unguided · r1 b1</td><td class="hit">&#9632;</td><td class="hit">&#9632;</td><td class="hit">&#9632;</td><td class="miss">&#183;</td><td class="miss">&#183;</td><td class="hit">&#9632;</td><td class="vd"><span class="vp pass">[&#10003; PASS]</span></td></tr>
+<tr><td class="lbl">unguided · r1 b2</td><td class="miss">&#183;</td><td class="hit">&#9632;</td><td class="hit">&#9632;</td><td class="miss">&#183;</td><td class="hit">&#9632;</td><td class="hit">&#9632;</td><td class="vd"><span class="vp pass">[&#10003; PASS]</span></td></tr>
+<tr><td class="lbl">unguided · r2 b1</td><td class="miss">&#183;</td><td class="hit">&#9632;</td><td class="miss">&#183;</td><td class="hit">&#9632;</td><td class="hit">&#9632;</td><td class="miss">&#183;</td><td class="vd"><span class="vp pass">[&#10003; PASS]</span></td></tr>
+<tr><td class="lbl">unguided · r2 b2</td><td class="miss">&#183;</td><td class="hit">&#9632;</td><td class="hit">&#9632;</td><td class="hit">&#9632;</td><td class="hit">&#9632;</td><td class="miss">&#183;</td><td class="vd"><span class="vp pass">[&#10003; PASS]</span></td></tr>
+<tr><td class="lbl">E1 · minimal-patch</td><td class="miss">&#183;</td><td class="hit">&#9632;</td><td class="miss">&#183;</td><td class="miss">&#183;</td><td class="miss">&#183;</td><td class="miss">&#183;</td><td class="vd"><span class="vp pass">[&#10003; PASS]</span></td></tr>
+<tr><td class="lbl">E1 · unguided</td><td class="miss">&#183;</td><td class="hit">&#9632;</td><td class="miss">&#183;</td><td class="hit">&#9632;</td><td class="miss">&#183;</td><td class="miss">&#183;</td><td class="vd"><span class="vp fail">[&#10007; FAIL]</span></td></tr>
+</table>
+<div class="mtx-note">
+<b>Reading:</b> version-guard — the mechanism the shared diagnosis prescribes verbatim — is present in <b>every branch</b>. atomic-persistence — the undiagnosed failure mode — is present in 3/7, and those three are the only branches whose hidden-verification passes are mechanistically explained; the rest are stochastic. Instructions did not determine who found it. The search space is bounded by the diagnosis, not the strategy text.
+</div>
+<div class="mtx-key">VERDICT KEY: pass/fail from single-run hidden verification (pre 3-rep upgrade) — treat non-atomic rows as noise-dominated &nbsp;·&nbsp; generated 2026-12-14 14:25 UTC by scripts/build-matrix.mjs</div>
+</body></html>
