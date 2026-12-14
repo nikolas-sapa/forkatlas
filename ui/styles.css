@@ -1005,8 +1005,13 @@ code,
 .timeline-segment--fail { background: var(--fail); opacity: 0.85; }
 .timeline-segment--working { background: var(--survey); opacity: 0.8; }
 .timeline-segment--idle { background: var(--rule); }
-.timeline-segment--verify { background: var(--navy); opacity: 0.8; }
+.timeline-segment--verify { background: var(--navy); opacity: 0.85; }
+.timeline-segment--verify-pass { background: var(--pass); }
+.timeline-segment--verify-fail { background: var(--fail); }
 .timeline-segment--queued { background: transparent; }
+.timeline-segment--spawn { background: var(--rule); }
+.timeline-segment--fork { background: repeating-linear-gradient(45deg, var(--brass) 0 2px, transparent 2px 5px); }
+.timeline-segment--agent { background: rgba(138, 107, 47, 0.55); }
 
 .branch-costs {
   display: flex;
