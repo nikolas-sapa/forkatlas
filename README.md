@@ -19,6 +19,19 @@ The fixtures are built so state lives *outside git*: pre-seeded databases, cache
 - **Hidden verification**: agents iterate against a visible check; verdicts come from a stricter hidden suite running in a separate clean fork. No self-reported success counts.
 - **Correlated failure is a first-class measurement**: branches converging on the same insufficient fix is a result, not noise.
 
+## Emerging results (matrix in progress, updated as cells land)
+
+Within-cell convergence is the dominant pattern so far — branches forked from the same machine state converge on the same fix shape whether that shape is sufficient or not:
+
+| cell | outcome | reading |
+|---|---|---|
+| cache-race · diverse · r1 | ALL-FAIL | convergent **shallow** failure: both branches independently wrote the same insufficient fix (passed visible check, failed hidden concurrency stress) |
+| dirty-migrate · diverse · r2 | ALL-PASS | convergent success: both independently wrote the same startup-repair approach in db.js only |
+| cache-race · unguided · r1 | 1 PASS, 1 pending | identical prompts, no strategy guidance — branch 1 went deep (mutex + atomic writes) and survived hidden stress: "64 interleaved reads consistent" |
+| dirty-migrate · diverse · r1 | 1 PASS valid, 1 invalid | invalidation infrastructure-proven (sandbox externally stopped mid-work) |
+
+The outcome variance is **between cells** (which depth the convergence lands at), not within them. Preliminary hypothesis: forking buys redundancy against stochastic failure, not diversity of approach — diversity must be injected deliberately, and even then the shared priming dominates. Full stratified analysis publishes with the dataset.
+
 ## Honest limitations
 
 - Branch drivers in the zero-credential matrix are Devin subagents (SWE-class) driving sandboxes via `boat exec`; results describe this one strong external-driver agent, not Boat's integrated harnesses. The harness-fork memory capability is validated separately (spike evidence) but is not the matrix mechanism.
