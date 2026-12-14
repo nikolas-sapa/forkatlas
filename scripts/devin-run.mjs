@@ -70,6 +70,11 @@ if (cmd === "prepare") {
   for (const br of s.branches) {
     try { execSync(`boat resume ${br.sandboxId}`, { stdio: "pipe" }); } catch { /* already running is fine */ }
     await control.waitReady(br.sandboxId, 120_000).catch(() => undefined);
+    try {
+      const history = await boat.getCommandHistory(br.sandboxId);
+      mk(join(runDir, "events"), { recursive: true });
+      writeFileSync(join(runDir, "events", `branch-${br.branchIndex}.history.json`), JSON.stringify(history, null, 2));
+    } catch { /* history is best-effort replay data */ }
     const patch = await capturePatch({ boat, sandboxId: br.sandboxId, baseGitSha: s.checkpoint.gitSha });
     mk(join(runDir, "patches"), { recursive: true });
     writeFileSync(join(runDir, "patches", `branch-${br.branchIndex}.patch`), patch.patchText ?? "");

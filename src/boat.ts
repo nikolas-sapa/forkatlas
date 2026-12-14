@@ -511,3 +511,18 @@ export async function getSandboxTokenUsageFromLogs(
     return { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
   }
 }
+
+export async function getCommandHistory(sandboxId: string): Promise<unknown[]> {
+  const all: unknown[] = [];
+  let cursor: string | undefined;
+  for (;;) {
+    const hist = await api().commandHistory({ sandboxId, ...(cursor ? { cursor } : {}) } as { sandboxId: string; cursor?: string });
+    const cmds = (hist as { commands?: unknown[] }).commands ?? [];
+    if (Array.isArray(cmds)) all.push(...cmds);
+    const next = (hist as { nextCursor?: string | null }).nextCursor;
+    if (!next || !Array.isArray(cmds) || cmds.length === 0) break;
+    cursor = next;
+    if (all.length > 2000) break;
+  }
+  return all;
+}
