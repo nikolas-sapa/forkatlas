@@ -22,7 +22,16 @@ for (const entry of readdirSync(runsDir).sort()) {
     fail: fails,
     other: m.branches.length - passes - fails,
     invalid,
-    correlated: invalid > 0 ? `${invalid}-INVALID` : passes === 0 && fails === m.branches.length && m.branches.length > 1 ? "ALL-FAIL" : passes === m.branches.length && m.branches.length > 1 ? "ALL-PASS" : "divergent",
+    correlated: (() => {
+      const undetermined = m.branches.filter((b) => b.verdict === "harness_error" || b.verdict == null).length;
+      if (invalid > 0) return `${invalid}-INVALID`;
+      if (undetermined > 0) return `UNVERIFIED(${undetermined})`;
+      if (passes === 0 && fails === m.branches.length && m.branches.length > 1) return "ALL-FAIL-correlated";
+      if (passes === m.branches.length && m.branches.length > 1) return "ALL-PASS";
+      if (passes === m.branches.length) return "PASS-solo";
+      if (fails === m.branches.length) return "FAIL-solo";
+      return "DIVERGENT";
+    })(),
   });
 }
 console.log("run      | task          | arm           | N | pass | fail | outcome");
