@@ -1634,3 +1634,9 @@ code,
   color: var(--survey);
   margin-bottom: 8px;
 }
+
+.compare-warning--neutral {
+  background: var(--wash-neutral, #f3eee2);
+  border-color: var(--rule);
+  color: var(--ink-soft);
+}

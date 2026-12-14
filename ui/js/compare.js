@@ -97,9 +97,13 @@ export function renderComparison(container, runs) {
 
   const rows = comparisonRows(runs);
   const first = rows[0]?.run;
-  const sameCell = rows.every((row) => row.run.task === first.task && row.run.arm === first.arm);
-  const warning = sameCell ? "" : `
-    <div class="compare-warning">Selected runs do not all share the same task and arm. This view still renders, but it is not a controlled branch-factor comparison.</div>`;
+  const sameTask = rows.every((row) => row.run.task === first.task);
+  const sameArm = rows.every((row) => row.run.arm === first.arm);
+  const warning = !sameTask ? `
+    <div class="compare-warning">Selected runs do not share the same task. This view still renders, but it is not a controlled comparison.</div>`
+    : !sameArm ? `
+    <div class="compare-warning compare-warning--neutral">Cross-arm comparison on ${first.task} — this is the arm-effect reading, not a branch-factor control.</div>`
+    : "";
   const sampleCopy = runs.some((run) => run.sample === true) ? " Fabricated sample data is watermarked and must not be cited as a result." : "";
   const longest = Math.max(...rows.map((row) => row.durationMs));
 
