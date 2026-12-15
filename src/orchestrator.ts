@@ -528,7 +528,7 @@ async function uploadVisibleFixture(
 ): Promise<void> {
   await withTempDir("forkatlas-fixture-stage-", async (stageDir) => {
     await cp(join(fixture.dir, fixture.appSubdir), join(stageDir, fixture.appSubdir), { recursive: true });
-    const excludedRootFiles = new Set(["prompt.md", "verify.sh", "README.md", ".fixtureignore"]);
+    const excludedRootFiles = new Set(["prompt.md", "verify.sh", "README.md", ".fixtureignore", "diagnosis-symptom-only.txt"]);
     const excludedRootDirs = new Set([fixture.appSubdir, "hidden-tests", "strategies"]);
     for (const entry of await readdir(fixture.dir, { withFileTypes: true })) {
       if (entry.isDirectory() && excludedRootDirs.has(entry.name)) continue;
@@ -585,18 +585,29 @@ export async function prepareFixtureSandbox(
       throw new Error(`fixture setup.sh failed with exit ${setupResult.exitCode}: ${setupResult.stderr || setupResult.stdout}`);
     }
 
-    const baselineCheck = await boat.exec(
-      sandbox.id,
-      harnessCommand(`${remoteFixtureDir}/check.sh`, remoteAppDir),
-      { cwd: remoteFixtureDir, timeoutMs: opts.checkTimeoutMs ?? 2 * 60 * 1000 },
-    );
-    if (baselineCheck.exitCode === 0) {
-      throw new BaselineReproductionError(
-        `fixture ${fixture.name} baseline check passed before any fix; refusing to count this run`,
+    // The cache-race probe is a single-shot stochastic race: one pass is luck,
+    // not proof of absence. Reproduce = at least one failure in up to 4 attempts.
+    const baselineAttempts: ExecResult[] = [];
+    let baselineCheck: ExecResult | undefined;
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      const result = await boat.exec(
+        sandbox.id,
+        harnessCommand(`${remoteFixtureDir}/check.sh`, remoteAppDir),
+        { cwd: remoteFixtureDir, timeoutMs: opts.checkTimeoutMs ?? 2 * 60 * 1000 },
       );
+      baselineAttempts.push(result);
+      if (result.exitCode === -1) {
+        throw new Error("fixture baseline check timed out; baseline failure did not reproduce deterministically");
+      }
+      if (result.exitCode !== 0) {
+        baselineCheck = result;
+        break;
+      }
     }
-    if (baselineCheck.exitCode === -1) {
-      throw new Error("fixture baseline check timed out; baseline failure did not reproduce deterministically");
+    if (!baselineCheck) {
+      throw new BaselineReproductionError(
+        `fixture ${fixture.name} baseline check passed ${baselineAttempts.length}/4 attempts before any fix; refusing to count this run`,
+      );
     }
 
     return {

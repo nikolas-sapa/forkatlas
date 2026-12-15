@@ -15,12 +15,13 @@ details=""
 status=0
 i=1
 while [ "$i" -le "$REPS" ]; do
+  sh "$SCRIPT_DIR/setup.sh" >/dev/null
   raw=$(node --no-warnings "$WORK/verify-consistency.cjs" "$FIXTURE_ROOT" 2>&1)
   st=$?
   if printf '%s' "$raw" | grep -q '"pass":true'; then pass_count=$((pass_count+1)); else status=1; fi
   d=$(printf '%s' "$raw" | python3 -c 'import json,sys
 try:
-  o=json.loads(sys.stdin.read().strip().splitlines()[-1]); print(o.get("detail","")[:120])
+  o=json.loads(sys.stdin.read().strip().splitlines()[-1]); print(o.get("detail","")[:200])
 except Exception: print("unparseable")' 2>/dev/null)
   details="$details [rep$i]$d"
   i=$((i+1))

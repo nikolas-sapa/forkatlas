@@ -166,3 +166,31 @@ Three findings, in ascending importance:
 **3. The depth inversion is real but noisier than first measured, and E1 complicates it honestly.** Atomic-persistence discovery rate: unguided 3/5, guided/minimal 0/2. Direction consistent with the inversion but n is small. Within-checkpoint E1: unguided did NOT discover atomic persistence either — the unguided depth advantage did not replicate in this instance. The strongest surviving claim is not "unguided goes deeper" but: **convergence on the prescription is near-total regardless of strategy text (version-guard 7/7), while the undiagnosed failure mode is discovered only intermittently and unpredictably (3/7) — and that discovery, not the instructions, is what determines survival.** Correlated failure is therefore mechanistically located: branches correlate because they inherit the same diagnosis-bounded search space, and they fail together whenever the true fix lives outside it.
 
 This is a better launch story than the original inversion: it is mechanistic, replicated across 7 branches, honest about noise, and it makes the diagnosis-as-convergence-engine experiment (E2) the obvious next move.
+
+---
+
+## E2 diagnosis-prescriptiveness ablation (fk-devin-mxobvfm0) — 2026-12-15
+
+**Design.** Same checkpoint, same fixture, both branches unguided. Sole manipulation: Branch 1 received the full mechanism-prescribing diagnosis verbatim (same as all prior cells); Branch 2 received a symptom-only description — observable behavior, constraints, zero mechanism, zero prescription. Hidden verification: fixed 3-rep protocol (see harness note), both branches 3/3 PASS.
+
+**Results.**
+
+| | B1 full-prescription | B2 symptom-only |
+|---|---|---|
+| hidden verdict | PASS 3/3 | PASS 3/3 |
+| files touched | cache.js, server.js | cache.js, server.js, **store.js** |
+| version-guard | YES | YES — **without any prescription** |
+| write-serialization | YES (promise-chain queue) | YES (per-item chaining) |
+| cache-write-through | YES | YES |
+| atomic-persistence | NO | **YES — tmp-file + rename, the undiagnosed failure mode** |
+| root-cause analysis depth | both diagnosed failure modes | both modes PLUS unsynchronized store writes — deeper than the diagnosis itself |
+
+Audited MSJ across the ablation: **0.75** (detector output 0.25 with two audited false negatives — see AUDIT.md).
+
+**Reading per pre-registered protocol:** the symptom-only branch implemented version-guard anyway → **convergence on the prescribed mechanism is prior-driven, not diagnosis-driven.** The branches converge because the models carry the fix family as a trained prior, not because the diagnosis prescribes it.
+
+**Unanticipated directional finding (n=1 per arm, hypothesis-grade):** the prescription may CAP depth. B1 fixed exactly the diagnosed scope and stopped. B2, forced into first-principles analysis, exceeded the diagnosis — finding and fixing the undiagnosed store-layer failure mode that only 3/7 prescription-carrying branches ever found. The diagnosis-bounded search space story inverts: the diagnosis doesn't just fail to help depth, it may actively bound it.
+
+**Harness note.** The 3-rep verify protocol's first execution revealed it never reset state between reps while expecting version:2 post-write — mathematically impossible for any correct branch in reps 2-3. Round-1 verdicts (both FAIL) were harness artifacts, invalidated with cause documented in driver-state; fixed by reseeding per rep; re-verification produced the verdicts above. Also fixed: baseline-reproduction gate upgraded from single-shot to up-to-4 attempts (the stochastic race probe can pass once by luck); fixture upload exclusion for diagnosis variant files (contamination caught pre-spawn and cleaned from both branches).
+
+**Launch narrative consequence.** "The search space is bounded by the diagnosis" does NOT survive E2 in its simple form. What survives: (1) parallel branches converge on the same mechanisms regardless of instructions AND regardless of diagnosis content — convergence is real, robust, and prior-driven; (2) depth varies independently and neither prescriptions nor strategy text control it; (3) green outcomes continue to not track mechanistic correctness (both E2 branches self-reported deep correct fixes before any hidden verification — here they happened to be right, which is the exception that sharpens the rule). The honest reframe: you cannot steer parallel agents through prompt text — they build what their priors carry, and the only thing that reliably varies is whether they stumble into the failure modes nobody told them about.
