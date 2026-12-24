@@ -292,18 +292,36 @@ async function testConcurrencyCapWithFakeTimers(scratch: string): Promise<void> 
       installSignalHandlers: false,
     });
     let completed = false;
+    // Hold 300s (mock) per op: all 10 paced creates (6s apart) land while every
+    // earlier op still holds its slot, so the 8-slot cap is exercised
+    // deterministically — no stop can complete before all creates are attempted.
     const operations = Array.from({ length: 10 }, async () => {
       const sandbox = await controller.create({ machineType: "small", ttlSeconds: 60, labels: { role: "cap-test" } });
-      await new Promise<void>((resolvePromise) => setTimeout(resolvePromise, 70_000));
+      await new Promise<void>((resolvePromise) => setTimeout(resolvePromise, 300_000));
       await controller.stop(sandbox.id);
     });
-    void Promise.all(operations).then(() => {
+    const allDone = (async () => {
+      const results = await Promise.allSettled(operations);
       completed = true;
-    });
-    for (let elapsed = 0; elapsed < 180_000 && !completed; elapsed += 250) {
+      return results;
+    })();
+    for (let elapsed = 0; elapsed < 900_000 && !completed; elapsed += 250) {
       mock.timers.tick(250);
       await new Promise<void>((resolvePromise) => setImmediate(resolvePromise));
     }
+    if (!completed) {
+      // Restore real timers so still-pending operations can settle; then surface
+      // per-operation errors instead of the generic "did not complete" assertion.
+      mock.timers.reset();
+      await Promise.race([allDone, new Promise<void>((resolvePromise) => setTimeout(resolvePromise, 3_000))]);
+    }
+    const results = await allDone;
+    const rejected = results.filter((r): r is PromiseRejectedResult => r.status === "rejected");
+    assert.deepEqual(
+      rejected.map((r) => String(r.reason)),
+      [],
+      "cap-test operations must all succeed; first error follows",
+    );
     assert.equal(completed, true, "cap test operations did not complete under fake timers");
     assert.equal(mockBoat.maxActiveCount <= 8, true, `concurrency cap exceeded: ${mockBoat.maxActiveCount}`);
     assert.equal(mockBoat.maxActiveCount, 8, "cap test should actually exercise the cap");
