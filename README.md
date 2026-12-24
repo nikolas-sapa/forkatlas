@@ -1,5 +1,7 @@
 # forkatlas
 
+[![CI](https://github.com/nikolas-sapa/forkatlas/actions/workflows/ci.yml/badge.svg)](https://github.com/nikolas-sapa/forkatlas/actions/workflows/ci.yml)
+
 **When does forking machine state beat thinking longer?** forkatlas captures the file-tree state of a stopped coding-agent VM at a decision point, copies it into parallel branches on [Boat](https://boat.dev), seeds fresh independent agent sessions with the same diagnosis and divergent fix strategies, independently verifies the outcomes, and publishes the measurement: time, cost, and — the interesting part — how often parallel branches make the *same* mistake anyway.
 
 ## What this is
@@ -48,6 +50,7 @@ Requires a Boat account (`boat login`). No LLM API keys needed for the zero-cred
 
 ```sh
 npm install && npx tsc
+npm test               # build + mocked end-to-end smoke (verifier, tamper rejection, teardown) — no Boat account needed
 node scripts/devin-run.mjs prepare --task cache-race
 # operator diagnoses (see RUNBOOK.md), then:
 node scripts/devin-run.mjs fork --run data/runs/<runId> --factor 2

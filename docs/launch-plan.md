@@ -25,7 +25,7 @@ New thesis (survives E2): **you cannot steer parallel agents through prompt text
 Beats for the post body:
 1. Fork a broken machine into identical universes. Race fresh coding agents to green.
    Control everything — instructions, strategies, diagnoses.
-2. They converge anyway. 9/9 branches implement the same mechanisms. MSJ 0.75 with
+2. They converge anyway. 7/7 branches implement the same mechanisms. MSJ 0.75 with
    line-overlap 0.10 — the same repair in almost no shared code.
 3. The ablation: one branch gets the full mechanism prescription, the other gets only
    symptoms. The symptom-only branch builds the same mechanisms — and goes deeper,
@@ -51,7 +51,7 @@ depth-inversion is n=1 hypothesis-grade, verdicts from hidden stress not self-re
 
 ## Day-of sequence (Tuesday)
 
-1. 16:00 EET: post main video natively
+1. 18:00 EET: post main video natively
 2. immediately: first reply with repo link + instrument link + 2-line method note
-3. 16:00–19:00: reply window, every substantive comment
+3. 18:00–21:00: reply window, every substantive comment
 4. log engagement in vault handoff; decide on cutdown at +24h

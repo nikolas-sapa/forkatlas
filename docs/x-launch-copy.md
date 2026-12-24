@@ -11,7 +11,7 @@ Voice: engineer reporting measurements, not marketing. Caveats stated as a flex.
 > i told one coding agent exactly how to fix the bug. i told the other one nothing. the one that knew less fixed more.
 
 **B — the convergence hook:**
-> i forked a broken machine into parallel universes and raced 9 coding agents. different instructions, different strategies, different diagnoses. they all built the same fix.
+> i forked a broken machine into parallel universes and raced 7 coding agents. different instructions, different strategies, different diagnoses. they all built the same fix.
 
 **C — the steering hook:**
 > you cannot steer parallel coding agents through prompt text. i measured it.
@@ -32,7 +32,7 @@ i told one coding agent exactly how to fix the bug. i told the other one nothing
 
 i forked a broken machine into identical universes and raced fresh agents to green. controlled everything: instructions, strategies, diagnoses.
 
-9/9 branches built the same repair mechanism. 0.75 mechanism overlap, 0.10 line overlap — the same fix in almost no shared code.
+7/7 branches built the same repair mechanism. 0.75 mechanism overlap, 0.10 line overlap — the same fix in almost no shared code.
 
 then the ablation: one branch gets the full mechanism prescription. the other gets only symptoms — "reads sometimes return stale versions."
 
@@ -100,7 +100,7 @@ dead air 1.2–1.3x max. Money beats: replay + matrix.
 "but look at what they built. the prescription branch fixed exactly what the diagnosis described — and stopped. the symptom-only branch built the same mechanisms — then kept digging."
 
 **[0:55–1:15] matrix — the money shot, zoom on atomic-persistence column**
-"every patch reduced to its mechanisms. nine branches, five instruction conditions — same repair every time, almost no shared code. and the only branch that found the undiagnosed failure mode is the one nobody told."
+"every patch reduced to its mechanisms. seven branches, two instruction conditions — same repair every time, almost no shared code. and the only branch that found the undiagnosed failure mode is the one nobody told."
 
 **[1:15–1:30] receipts/verification stamps — credibility close**
 "every verdict from hidden stress tests in clean forks — never the agent's own report. data, harness, instrument — all open. link in the reply."
@@ -131,7 +131,7 @@ eve (tonight):
 - [ ] final read of main post copy aloud — cut anything that sounds like marketing
 
 day-of (Tuesday):
-- [ ] 16:00–18:00 EET window open: post native video + variant 1 copy
+- [ ] 18:00–19:00 EET window open: post native video + variant 1 copy
 - [ ] within 60s: first reply with links + citations
 - [ ] 2–3h reply window: every substantive comment
 - [ ] log engagement; +24h decide on ≤60s cutdown

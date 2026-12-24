@@ -7,6 +7,7 @@
   "scripts": {
     "build": "tsc && echo built",
     "fk": "node dist/cli.js",
+    "test": "npm run build && node dist/orchestrator.smoke.js",
     "typecheck": "tsc --noEmit"
   },
   "license": "MIT",

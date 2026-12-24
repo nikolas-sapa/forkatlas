@@ -34,7 +34,7 @@ Cost: ~100 machine-seconds small (~$0.001-0.002 credit-equivalent). Budget cap w
 - accessTier trial: 2 concurrent sandboxes, 5 starts/min, 25/hour, 75/day. creditSecondsPerDollar 100000, balance ~555 hours.
 - aiProxy feature unavailable below $500 plan; harness needs the account's own provider credentials.
 - Machine types available: small, default (large needs $100+ plan, xlarge $250+).
-- Account holder per API: "[redacted]" — not Nikolas. Flagging once; spend/credits belong to that account.
+- Account holder per API: a third-party account (name withheld — this is not Nikolas's account). Flagging once; spend/credits belong to that account.
 
 ## UPDATE — core validation complete (same day, +30min)
 
